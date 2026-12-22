@@ -1,10 +1,12 @@
 package ai.allrounder.companion.security
 
-import android.net.Uri
+import java.net.URI
 
 object NetworkPolicy {
+    private fun parse(value: String): URI? = try { URI(value.trim()) } catch (_: Exception) { null }
+
     fun cleanServerUrl(value: String): String? {
-        val uri = Uri.parse(value.trim())
+        val uri = parse(value) ?: return null
         if (uri.scheme !in setOf("https", "http") || uri.host.isNullOrBlank() ||
             uri.userInfo != null || uri.query != null || uri.fragment != null ||
             uri.path !in setOf("", "/")) return null
@@ -12,11 +14,11 @@ object NetworkPolicy {
     }
 
     fun sameServerOrigin(url: String, configuredBase: String): Boolean {
-        val candidate = Uri.parse(url)
-        val configured = Uri.parse(configuredBase)
+        val candidate = parse(url) ?: return false
+        val configured = parse(configuredBase) ?: return false
         return candidate.userInfo == null && configured.userInfo == null &&
-            candidate.scheme == configured.scheme &&
-            candidate.host.equals(configured.host, ignoreCase = true) &&
+            candidate.scheme != null && candidate.scheme == configured.scheme &&
+            candidate.host != null && candidate.host.equals(configured.host, ignoreCase = true) &&
             effectivePort(candidate) == effectivePort(configured)
     }
 
@@ -25,7 +27,7 @@ object NetworkPolicy {
             (isLocalModelUrl(localModelBase) && sameServerOrigin(url, localModelBase))
 
     fun isLocalModelUrl(value: String): Boolean {
-        val uri = Uri.parse(value.trim())
+        val uri = parse(value) ?: return false
         if (uri.scheme != "http" || uri.userInfo != null || uri.query != null || uri.fragment != null) return false
         val host = uri.host?.lowercase() ?: return false
         if (host == "localhost" || host.endsWith(".local")) return true
@@ -39,6 +41,6 @@ object NetworkPolicy {
             (octets[0] == 169 && octets[1] == 254)
     }
 
-    private fun effectivePort(uri: Uri): Int =
+    private fun effectivePort(uri: URI): Int =
         if (uri.port != -1) uri.port else if (uri.scheme == "https") 443 else 80
 }
