@@ -141,67 +141,69 @@ class MainActivity : AppCompatActivity() {
             WebSettingsCompat.setSafeBrowsingEnabled(web.settings, true)
         }
 
-        private fun requestGuardScript(): String {
-            fun origin(value: String): String {
-                val uri = Uri.parse(value)
-                val port = uri.port.takeIf { it != -1 && it != (if (uri.scheme == "https") 443 else 80) }?.let { ":$it" }.orEmpty()
-                return "${uri.scheme}://${uri.host}$port"
-            }
-            val origins = listOf(store.allrounderUrl(), store.localModelUrl())
-                .map(::origin).distinct().joinToString(",") { JSONObject.quote(it) }
-            return """
-                (() => {
-                  const allowed = new Set([$origins]);
-                  const permits = (value, socket=false) => {
-                    try {
-                      const u = new URL(value instanceof Request ? value.url : String(value), location.href);
-                      if (socket && u.protocol === 'ws:') u.protocol = 'http:';
-                      if (socket && u.protocol === 'wss:') u.protocol = 'https:';
-                      return allowed.has(u.origin);
-                    } catch (_) { return false; }
-                  };
-                  const block = () => { throw new DOMException('Blocked by ALLROUNDER network policy','SecurityError'); };
-                  const nativeFetch = window.fetch.bind(window);
-                  Object.defineProperty(window,'fetch',{configurable:false,writable:false,value:(input,init={}) =>
-                    permits(input) ? nativeFetch(input instanceof Request ? new Request(input,{...init,redirect:'error'}) : input,{...init,redirect:'error'})
-                      : Promise.reject(new TypeError('Blocked by ALLROUNDER network policy'))});
-                  const NativeXHR = window.XMLHttpRequest;
-                  const xhrOpen = NativeXHR.prototype.open;
-                  Object.defineProperty(NativeXHR.prototype,'open',{configurable:false,writable:false,value:function(method,url,...rest) {
-                    if (!permits(url)) block();
-                    return xhrOpen.call(this,method,url,...rest);
-                  }});
-                  Object.defineProperty(window,'XMLHttpRequest',{configurable:false,writable:false,value:NativeXHR});
-                  for (const name of ['WebSocket','EventSource']) {
-                    const Native = window[name];
-                    if (Native) Object.defineProperty(window,name,{configurable:false,writable:false,
-                      value:new Proxy(Native,{construct(target,args) {
-                        if (!permits(args[0],true)) block();
-                        return Reflect.construct(target,args);
-                      }})});
-                  }
-                  if (navigator.sendBeacon) {
-                    const beacon = Navigator.prototype.sendBeacon;
-                    Object.defineProperty(Navigator.prototype,'sendBeacon',{configurable:false,writable:false,
-                      value:function(url,data) { return permits(url) && beacon.call(this,url,data); }});
-                  }
-                  if (navigator.serviceWorker) {
-                    Object.defineProperty(ServiceWorkerContainer.prototype,'register',{configurable:false,writable:false,
-                      value:() => Promise.reject(new TypeError('Service workers are disabled by local policy'))});
-                  }
-                  for (const name of ['Worker','SharedWorker','RTCPeerConnection','WebTransport']) {
-                    if (window[name]) Object.defineProperty(window,name,{configurable:false,writable:false,value:class {
-                      constructor() { block(); }
-                    }});
-                  }
-                  Object.defineProperty(window,'open',{configurable:false,writable:false,value:() => null});
-                })();
-            """.trimIndent()
-        }
         val requestedUrl = intent?.getStringExtra(EXTRA_CONFIGURED_URL)
         web.loadUrl(requestedUrl?.takeIf { NetworkPolicy.sameServerOrigin(it, store.allrounderUrl()) } ?: store.allrounderUrl())
         handleShareIntent(intent)
     }
+
+    private fun requestGuardScript(): String {
+        fun origin(value: String): String {
+            val uri = Uri.parse(value)
+            val port = uri.port.takeIf { it != -1 && it != (if (uri.scheme == "https") 443 else 80) }?.let { ":$it" }.orEmpty()
+            return "${uri.scheme}://${uri.host}$port"
+        }
+        val origins = listOf(store.allrounderUrl(), store.localModelUrl())
+            .map(::origin).distinct().joinToString(",") { JSONObject.quote(it) }
+        return """
+            (() => {
+              const allowed = new Set([$origins]);
+              const permits = (value, socket=false) => {
+                try {
+                  const u = new URL(value instanceof Request ? value.url : String(value), location.href);
+                  if (socket && u.protocol === 'ws:') u.protocol = 'http:';
+                  if (socket && u.protocol === 'wss:') u.protocol = 'https:';
+                  return allowed.has(u.origin);
+                } catch (_) { return false; }
+              };
+              const block = () => { throw new DOMException('Blocked by ALLROUNDER network policy','SecurityError'); };
+              const nativeFetch = window.fetch.bind(window);
+              Object.defineProperty(window,'fetch',{configurable:false,writable:false,value:(input,init={}) =>
+                permits(input) ? nativeFetch(input instanceof Request ? new Request(input,{...init,redirect:'error'}) : input,{...init,redirect:'error'})
+                  : Promise.reject(new TypeError('Blocked by ALLROUNDER network policy'))});
+              const NativeXHR = window.XMLHttpRequest;
+              const xhrOpen = NativeXHR.prototype.open;
+              Object.defineProperty(NativeXHR.prototype,'open',{configurable:false,writable:false,value:function(method,url,...rest) {
+                if (!permits(url)) block();
+                return xhrOpen.call(this,method,url,...rest);
+              }});
+              Object.defineProperty(window,'XMLHttpRequest',{configurable:false,writable:false,value:NativeXHR});
+              for (const name of ['WebSocket','EventSource']) {
+                const Native = window[name];
+                if (Native) Object.defineProperty(window,name,{configurable:false,writable:false,
+                  value:new Proxy(Native,{construct(target,args) {
+                    if (!permits(args[0],true)) block();
+                    return Reflect.construct(target,args);
+                  }})});
+              }
+              if (navigator.sendBeacon) {
+                const beacon = Navigator.prototype.sendBeacon;
+                Object.defineProperty(Navigator.prototype,'sendBeacon',{configurable:false,writable:false,
+                  value:function(url,data) { return permits(url) && beacon.call(this,url,data); }});
+              }
+              if (navigator.serviceWorker) {
+                Object.defineProperty(ServiceWorkerContainer.prototype,'register',{configurable:false,writable:false,
+                  value:() => Promise.reject(new TypeError('Service workers are disabled by local policy'))});
+              }
+              for (const name of ['Worker','SharedWorker','RTCPeerConnection','WebTransport']) {
+                if (window[name]) Object.defineProperty(window,name,{configurable:false,writable:false,value:class {
+                  constructor() { block(); }
+                }});
+              }
+              Object.defineProperty(window,'open',{configurable:false,writable:false,value:() => null});
+            })();
+        """.trimIndent()
+    }
+
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

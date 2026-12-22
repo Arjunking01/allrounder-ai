@@ -152,7 +152,7 @@ class BridgePollerService : Service() {
             "termux.toast" -> {
                 val text = args.optString("text")
                 require(text.isNotBlank() && text.length <= 200 && !SafetyPolicy.isSensitiveText(text))
-                withContext(Dispatchers.Main) { Toast.makeText(this, text, Toast.LENGTH_SHORT).show() }
+                withContext(Dispatchers.Main) { Toast.makeText(this@BridgePollerService, text, Toast.LENGTH_SHORT).show() }
                 TaskReceipt(true, "Toast shown.", 0, "")
             }
             "android.bg_task" -> {
