@@ -5,11 +5,11 @@ import android.view.Surface;
 
 interface IAllrounderShell {
     void destroy() = 16777114;
-    Bundle createDisplay(in Surface surface, int width, int height, int densityDpi);
-    boolean releaseDisplay(int displayId);
-    boolean launchApp(String packageName, int displayId);
-    boolean injectTap(int displayId, int x, int y);
-    boolean injectScroll(int displayId, int x, int y, int deltaY);
-    boolean injectBack(int displayId);
-    boolean keepAlive(int displayId);
+    Bundle createDisplay(in Surface surface, int width, int height, int densityDpi) = 1;
+    boolean releaseDisplay(int displayId) = 2;
+    boolean launchApp(String packageName, int displayId) = 3;
+    boolean injectTap(int displayId, int x, int y) = 4;
+    boolean injectScroll(int displayId, int x, int y, int deltaY) = 5;
+    boolean injectBack(int displayId) = 6;
+    boolean keepAlive(int displayId) = 7;
 }
