@@ -132,8 +132,8 @@ class SelfCheckActivity : AppCompatActivity() {
             val handle = VirtualDisplayManager.create(this@SelfCheckActivity)
             VirtualDisplayManager.release(handle.id)
             if (handle.fallbackMode) "FALLBACK (untrusted display flags unavailable)" else "PASS"
-        } catch (_: Exception) {
-            "FAIL (shell helper could not create display)"
+        } catch (e: Exception) {
+            "FAIL (${e.javaClass.simpleName}: ${e.message ?: "unknown"})"
         }
     }
 

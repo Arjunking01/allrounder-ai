@@ -6,6 +6,8 @@ import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.view.Surface
 import androidx.annotation.Keep
@@ -18,17 +20,30 @@ class ShellUserService @Keep constructor(private val context: Context) : IAllrou
     override fun createDisplay(surface: Surface, width: Int, height: Int, densityDpi: Int): Bundle {
         require(width in 320..2560 && height in 480..4096 && densityDpi in 72..1000)
         val manager = context.getSystemService(DisplayManager::class.java)
-        val trustedFlags = DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION or TRUSTED_FLAG or OWN_FOCUS_FLAG
-        val (display, fallback) = try {
-            (manager.createVirtualDisplay("ALLROUNDER-background", width, height, densityDpi, surface, trustedFlags, null, null)
-                ?: error("Virtual display unavailable")) to false
-        } catch (_: SecurityException) {
-            val safeFlags = DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or
-                DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION
-            (manager.createVirtualDisplay("ALLROUNDER-background-fallback", width, height, densityDpi, surface, safeFlags, null, null)
-                ?: error("Fallback virtual display unavailable")) to true
+            ?: error("DisplayManager unavailable")
+        val handler = try { Looper.getMainLooper()?.let { Handler(it) } } catch (_: Exception) { null }
+        val attempts = listOf(
+            (DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION or TRUSTED_FLAG or OWN_FOCUS_FLAG) to false,
+            (DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION) to true,
+            (DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC) to true,
+            0 to true
+        )
+        var lastError: Throwable? = null
+        var created: VirtualDisplay? = null
+        var fallback = false
+        for ((flags, isFallback) in attempts) {
+            try {
+                val vd = manager.createVirtualDisplay("ALLROUNDER-background", width, height, densityDpi, surface, flags, null, handler)
+                if (vd != null) {
+                    created = vd
+                    fallback = isFallback
+                    break
+                }
+            } catch (t: Throwable) {
+                lastError = t
+            }
         }
+        val display = created ?: error("createVirtualDisplay failed: ${lastError?.javaClass?.simpleName}: ${lastError?.message}")
         displays[display.display.displayId] = display
         return Bundle().apply {
             putInt("displayId", display.display.displayId)
