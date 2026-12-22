@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ALLROUNDER Companion</string>
+    <string name="accessibility_description">Optional, user-enabled scoped app controls. Password fields and financial apps are blocked; screen content is not captured.</string>
+</resources>

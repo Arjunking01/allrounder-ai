@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "ALLROUNDER Browser Companion (prototype)",
+  "version": "0.1.0",
+  "description": "Human-in-the-loop helper: inserts a prompt you approved in ALLROUNDER AI into the AI site you are already logged in to, and brings the visible response back. Never logs in, never sends, never solves challenges.",
+  "action": { "default_popup": "popup.html", "default_title": "ALLROUNDER Companion" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://grok.com/*", "https://chatgpt.com/*", "https://gemini.google.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "content_scripts": [{ "matches": ["https://grok.com/*", "https://chatgpt.com/*", "https://gemini.google.com/*"], "js": ["content.js"], "run_at": "document_idle" }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

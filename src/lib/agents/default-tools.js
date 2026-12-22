@@ -1,0 +1,27 @@
+import { ToolRegistry } from './gateway.js';
+import { validateToolArgs, configuredWorkspaces } from '../../../api/_lib/workspace-inspector.js';
+import { validateMemoryInput } from '../knowledge.js';
+import { sheetsConfig, validateSheetsArgs } from '../../../api/_lib/sheets.js';
+// Only tools that genuinely exist are enabled. Others are declared as unavailable so the system reports honestly.
+export function createDefaultToolRegistry() {
+  const r = new ToolRegistry();
+  for (const id of ['text.analyze', 'text.to_bullets', 'json.validate', 'csv.inspect']) r.register({ id, purpose: `Local ${id} on user-provided text`, level: 1, dataAccessed: 'text supplied by user', modifies: false, external: false, reversible: true });
+  r.register({ id: 'web.public_search', purpose: 'Public documentation search', level: 0, dataAccessed: 'query only', modifies: false, external: true, reversible: true });
+  r.register({ id: 'android.app_control', purpose: 'Control an Android app', dataAccessed: 'app screen', modifies: true, external: true, reversible: false, level: 4, unavailableReason: 'No verified, permission-based Android integration exists in this build.' });
+  r.register({ id: 'message.send', purpose: 'Send a message', dataAccessed: 'message body, recipient', modifies: true, external: true, reversible: false, level: 4, unavailableReason: 'No messaging integration connected.' });
+  // Phase 3.2 first real tool: bounded READ-ONLY workspace inspector. Unavailable unless the owner configures WORKSPACE_ROOTS.
+  const wsUnavailable = configuredWorkspaces().length ? undefined : 'No workspace is configured (set WORKSPACE_ROOTS on the server).';
+  const ws = (id, purpose, level, extra = {}) => r.register({ id, purpose, level, dataAccessed: 'files inside one owner-configured workspace (no secrets, no hidden files, no symlinks)', modifies: false, external: false, reversible: true, requiresWorkspace: true, validateArgs: a => validateToolArgs(id, a), unavailableReason: wsUnavailable, ...extra });
+  ws('workspace.list', 'List files in the authorised workspace', 1);
+  // Reading content sends it to the configured AI provider => per-call approval (level 2, no standing scope granted).
+  ws('workspace.read_file', 'Read one text file from the authorised workspace', 2, { consequences: 'The file text (secrets redacted) is shown to CORE and sent to the configured AI provider for analysis.' });
+  ws('workspace.search', 'Search text in the authorised workspace', 2, { consequences: 'Matching lines (secrets redacted) are shown to CORE and sent to the configured AI provider for analysis.' });
+  // Phase 3.8: Google Sheets (allowlisted spreadsheets only; unavailable unless configured) and project-scoped memory (explicit approval per write).
+  const sc = sheetsConfig(process.env); const shUn = sc.configured ? undefined : `Google Sheets is not configured (${sc.problems[0] || 'no settings'}).`;
+  r.register({ id: 'sheets.read_range', purpose: 'Read a range from an allowlisted Google Sheet', level: 2, dataAccessed: 'cells in one allowlisted spreadsheet range (sent to the configured AI provider)', modifies: false, external: true, reversible: true, consequences: 'The cell values (secrets redacted) are shown to CORE and sent to the configured AI provider. Nothing is modified.', validateArgs: a => validateSheetsArgs('sheets.read_range', a), unavailableReason: shUn });
+  r.register({ id: 'sheets.write_range', purpose: 'Write values to an allowlisted Google Sheet range', level: 3, dataAccessed: 'one allowlisted spreadsheet range', modifies: true, external: true, reversible: true, consequences: 'Writes exactly these values to exactly this range in Google Sheets. The previous contents are saved as a before-image and the write is confirmed by reading the range back. Existing data is only replaced if overwrite is true.', validateArgs: a => validateSheetsArgs('sheets.write_range', a), unavailableReason: shUn || (sc.writeEnabled ? undefined : 'Sheets writing is disabled (GOOGLE_SHEETS_ALLOW_WRITE is not "true").') });
+  const memArgs = id => a => { const o = a && typeof a === 'object' ? a : {}; const keys = id === 'memory.save' ? ['project', 'topic', 'value', 'kind', 'replace'] : ['project', 'topic']; if (Object.keys(o).some(k => !keys.includes(k))) return { error: 'unknown_argument' }; if (id === 'memory.forget') return typeof o.project === 'string' && /^[a-z0-9_-]{1,32}$/.test(o.project) && typeof o.topic === 'string' && o.topic.trim() && o.topic.length <= 80 ? { value: { project: o.project, topic: o.topic.trim() } } : { error: 'invalid_arguments' }; const v = validateMemoryInput(o); return v.error ? { error: v.error } : { value: { ...v.value, ...(o.replace === true ? { replace: true } : {}) } }; };
+  r.register({ id: 'memory.save', purpose: 'Save an approved note to project memory', level: 2, dataAccessed: 'project memory (this project only)', modifies: true, external: false, reversible: true, consequences: 'Stores this note for future tasks in this project only. You can correct or delete it later. Secrets are refused.', validateArgs: memArgs('memory.save') });
+  r.register({ id: 'memory.forget', purpose: 'Delete a note from project memory', level: 2, dataAccessed: 'project memory (this project only)', modifies: true, external: false, reversible: true, consequences: 'Removes this note from retrieval (a tombstone is kept for audit).', validateArgs: memArgs('memory.forget') });
+  return r;
+}

@@ -1,0 +1,47 @@
+{
+ "chromium": "158.0.8127.107",
+ "reused-keepalive-connection": {
+  "serverSawRequests": 2,
+  "serverLog": [
+   {
+    "n": 1,
+    "method": "POST",
+    "conn": 55446
+   },
+   {
+    "n": 2,
+    "method": "POST",
+    "conn": 55458
+   }
+  ],
+  "pageObservedFetchResult": {
+   "ok": true,
+   "body": "{\"ok\":true}"
+  },
+  "playwrightEvents": [
+   "request"
+  ]
+ },
+ "fresh-connection": {
+  "serverSawRequests": 2,
+  "serverLog": [
+   {
+    "n": 1,
+    "method": "POST",
+    "conn": 55472
+   },
+   {
+    "n": 2,
+    "method": "POST",
+    "conn": 55484
+   }
+  ],
+  "pageObservedFetchResult": {
+   "ok": true,
+   "body": "{\"ok\":true}"
+  },
+  "playwrightEvents": [
+   "request"
+  ]
+ }
+}

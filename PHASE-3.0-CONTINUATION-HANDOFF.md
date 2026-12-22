@@ -1,0 +1,3 @@
+# Continuation Handoff
+Next steps in order: (1) install SheetJS CE >=0.20.2 from cdn.sheetjs.com with verified integrity, test, then set WORKBOOK_READING.enabled=true; (2) add `api/agent-task.js` binding `Core.invoke` to the existing gateway (respect manual provider/model; keep 4-attempt cap); (3) multi-agent UI (plan, approval screen, history, cancel); (4) Knowledge & Maintenance agents with project-scoped, user-editable memory; (5) `npm install` + lockfile + `vite build`; (6) tablet QA; (7) research and document Vercel Firewall rule for /api/auth-login (do not publish).
+Rule: keep ALLROUNDER AI, HELPER and artistic.Aura separate. Production allrounder-ai-phase1-1 untouched.

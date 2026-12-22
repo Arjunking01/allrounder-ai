@@ -1,0 +1,35 @@
+PASS [1024x768] real bundle loads, login works 
+PASS [1024x768] CORE workspace renders 
+PASS [1024x768] no horizontal overflow 
+PASS [1024x768] touch targets >= 40px (buttons/selects) 
+PASS [1024x768] task submission + history render 
+PASS [1024x768] outage: temporary verification error shown (not "wrong password"/"expired") 
+PASS [1024x768] outage: prompt text preserved 
+PASS [1024x768] outage: still signed in (no login screen) 
+PASS [1024x768] recovery: submission works again 
+PASS [1024x768] no console/page errors 
+PASS [1024x768] no 404/failed assets 
+PASS [800x1280] real bundle loads, login works 
+PASS [800x1280] CORE workspace renders 
+PASS [800x1280] no horizontal overflow 
+PASS [800x1280] touch targets >= 40px (buttons/selects) 
+PASS [800x1280] task submission + history render 
+PASS [800x1280] outage: temporary verification error shown (not "wrong password"/"expired") 
+PASS [800x1280] outage: prompt text preserved 
+PASS [800x1280] outage: still signed in (no login screen) 
+PASS [800x1280] recovery: submission works again 
+PASS [800x1280] no console/page errors 
+PASS [800x1280] no 404/failed assets 
+PASS [360x740] real bundle loads, login works 
+PASS [360x740] CORE workspace renders 
+PASS [360x740] no horizontal overflow 
+PASS [360x740] touch targets >= 40px (buttons/selects) 
+PASS [360x740] task submission + history render 
+PASS [360x740] outage: temporary verification error shown (not "wrong password"/"expired") 
+PASS [360x740] outage: prompt text preserved 
+PASS [360x740] outage: still signed in (no login screen) 
+PASS [360x740] recovery: submission works again 
+PASS [360x740] no console/page errors 
+PASS [360x740] no 404/failed assets 
+
+33/33 checks passed

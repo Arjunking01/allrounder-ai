@@ -1,0 +1,14 @@
+found 0 vulnerabilities
+=== --include=dev
+found 0 vulnerabilities
+=== json metadata
+{'vulnerabilities': {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}, 'dependencies': {'prod': 66, 'dev': 0, 'optional': 65, 'peer': 0, 'peerOptional': 0, 'total': 130}}
+=== npm config omit=[] include=[] NODE_ENV=[]
+allrounder-ai@0.3.8 /home/claude/work/w2
++-- @vitejs/plugin-react@4.7.0
+| `-- vite@6.4.6 deduped
+`-- vite@6.4.6
+  `-- esbuild@0.25.12
+
+lock: vite 6.4.6 esbuild 0.25.12 xlsx entries 0 dev-flagged entries 0
+EXPLANATION: prod:66/dev:0 is npm classification. @vitejs/plugin-react is a PRODUCTION dependency and peer-depends on vite, so vite/esbuild/rollup are reachable from prod and carry no dev flag. Dev packages were audited (they are in the 72 audited packages); the pre-upgrade audit flagged vite/esbuild with the same config.

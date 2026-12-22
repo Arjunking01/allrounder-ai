@@ -1,0 +1,30 @@
+ALLROUNDER Android Companion
+Copyright 2026 ALLROUNDER AI contributors
+
+This project includes original implementation and architectural patterns informed by Mika:
+https://github.com/wangzan101/Mika
+Mika Copyright 2026 wangzan101. Mika is distributed under the Apache License, Version 2.0.
+Relevant referenced patterns include
+the Virtual Display trusted-flag fallback, the uid-2000 shell helper boundary, opt-in
+Accessibility-based control, and bounded observe/act loops. Mika source is not bundled here.
+The Mika copyright and license are reproduced in this directory's LICENSE and this notice.
+
+The app uses dev.rikka.shizuku:api and dev.rikka.shizuku:provider version 13.1.5.
+The published Shizuku API repository identifies its license as MIT (not Apache-2.0):
+https://github.com/RikkaApps/Shizuku-API
+Copyright (c) 2021 RikkaW
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

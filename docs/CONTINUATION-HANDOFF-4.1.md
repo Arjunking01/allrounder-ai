@@ -1,0 +1,4 @@
+# Continuation handoff — Phase 4.1
+Start from this ZIP. With network: `npm ci`, `npm test` (PDF tests need pinned pdfjs-dist 4.10.38), `npm run build`, `npm audit`, then browser QA of Mission Workspace → “4c · Orchestrated run” and the notification bell (desktop, tablet 768px, phone 390px; check no horizontal overflow, 44px targets, no console errors).
+Next: (1) live gateway test: action `config_diagnose` with `live:true`, then a real run on a small project; (2) create the Upstash DB and set TASK_STORE=upstash on a Preview; (3) Vercel Sandbox runner for project tests; (4) PWA install/update + service-worker notifications; (5) F3/F4 tooling; (6) browser-companion response collection; (7) migrate legacy `knowledge` agent to skills; (8) Phase H.
+Never restore the Worker gateway; never hardcode the tunnel URL.

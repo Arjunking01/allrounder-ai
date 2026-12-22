@@ -1,0 +1,1086 @@
+{
+ "kind": "FULL-STACK real bundle + real api handlers + controlled MOCK provider (not live)",
+ "seconds": 25,
+ "passed": 154,
+ "total": 154,
+ "results": [
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "1 mission opened; RunPanel offered only for an APPROVED plan",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "2 run created; UI state equals persisted server state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "2b mission is linked to the run (no detached run)",
+   "status": "PASS",
+   "detail": "[{\"runId\": \"run-e00d7126e518\", \"title\": \"Update a.js and add new.js\", \"state\": \"created\", \"verification\": null, \"applied"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "3 plan generated: 2 subtasks shown with dependency t1 -> t2",
+   "status": "PASS",
+   "detail": "t2\tAdd new.js\teconomical\tt1\tPending\t\u2014\t0\tNot checked yet\tNot reviewed yet"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "3b plan came from the mock planner exactly once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "12 duplicate concurrent run_step executes subtask t1 at most once",
+   "status": "PASS",
+   "detail": "workers=1 attempts=1 statuses=[200, 200]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "4 progress survives a UI reload: step result displayed from persisted data",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5a pause persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5b paused run offers no \"Run next step\"",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5c resume persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5d cancel uses accessible alertdialog, focus lands on safe default",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5e dialog focus is keyboard-visible",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "5f Escape keeps the run (nothing cancelled)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "6 run all steps reaches awaiting_approval; UI == server",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "7a both subtasks accepted by independent review",
+   "status": "PASS",
+   "detail": "['accepted', 'accepted']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "7b deterministic checks recorded for each subtask",
+   "status": "PASS",
+   "detail": "[true, true]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "8 reviewer identity recorded; independence label matches the real author/reviewer models",
+   "status": "PASS",
+   "detail": "reviewer=omni-a authors=['demo-model'] independent=True"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "8b UI shows the same independence wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "9 usage and call ledger displayed (calls + tokens from the persisted ledger)",
+   "status": "PASS",
+   "detail": "calls=5"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "9b unverified-output warning: project tests shown BLOCKED, never PASS",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "10a ready_for_approval emitted once; completed NOT yet emitted",
+   "status": "PASS",
+   "detail": "['ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "11a apply disabled until the explicit approval checkbox is ticked",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "11b server refuses apply without confirm:true",
+   "status": "PASS",
+   "detail": "status=403"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "11c denial leaves the working copy untouched",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "11d approve checkbox enables apply",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "13 apply through server-side change control; run completed",
+   "status": "PASS",
+   "detail": "{\"batchId\": \"batch-0bbdcc708174\", \"paths\": [\"src/a.js\", \"src/new.js\"], \"at\": 1797405212308, \"complete\": true}"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "14 resulting files are exactly the reviewed content",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "15 completed notification emitted exactly once, only after apply, and states tests were not run",
+   "status": "PASS",
+   "detail": "['completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "16 repeated run_list idempotent (state unchanged)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "17 release archive downloads, SHA-256 matches record, ZIP integrity ok",
+   "status": "PASS",
+   "detail": "7109e91d2c6e"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "18 archive contains the applied changes; separate SHA-256 manifest artifact recorded",
+   "status": "PASS",
+   "detail": "['project/README.md', 'project/package.json', 'project/src/a.js', 'project/src/b.js', 'project/src/new.js']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "19 release_ready notification recorded",
+   "status": "PASS",
+   "detail": "['release_ready', 'completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "20 UI download button produces a file download",
+   "status": "PASS",
+   "detail": "project-release-2026-12-16.zip"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "21a unread notifications exist after lifecycle events",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "21b mark-read lowers unread count by one",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "22a other session cannot list this mission's runs (ownership)",
+   "status": "PASS",
+   "detail": "status=404"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "22b other session cannot read a run",
+   "status": "PASS",
+   "detail": "status=404"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "22c other session cannot drive a run",
+   "status": "PASS",
+   "detail": "status=404"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "22d unauthenticated request rejected",
+   "status": "PASS",
+   "detail": "status=401"
+  },
+  {
+   "scenario": "main",
+   "viewport": "1280x900",
+   "check": "23 no console/page errors during the whole flow",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "1 mission opened; RunPanel offered only for an APPROVED plan",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "2 run created; UI state equals persisted server state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "2b mission is linked to the run (no detached run)",
+   "status": "PASS",
+   "detail": "[{\"runId\": \"run-7d37dd5d9f82\", \"title\": \"Update a.js and add new.js\", \"state\": \"created\", \"verification\": null, \"applied"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "3 plan generated: 2 subtasks shown with dependency t1 -> t2",
+   "status": "PASS",
+   "detail": "t2\tAdd new.js\teconomical\tt1\tPending\t\u2014\t0\tNot checked yet\tNot reviewed yet"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "3b plan came from the mock planner exactly once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "12 duplicate concurrent run_step executes subtask t1 at most once",
+   "status": "PASS",
+   "detail": "workers=1 attempts=1 statuses=[200, 409]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "4 progress survives a UI reload: step result displayed from persisted data",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5a pause persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5b paused run offers no \"Run next step\"",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5c resume persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5d cancel uses accessible alertdialog, focus lands on safe default",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5e dialog focus is keyboard-visible",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "5f Escape keeps the run (nothing cancelled)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "6 run all steps reaches awaiting_approval; UI == server",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "7a both subtasks accepted by independent review",
+   "status": "PASS",
+   "detail": "['accepted', 'accepted']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "7b deterministic checks recorded for each subtask",
+   "status": "PASS",
+   "detail": "[true, true]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "8 reviewer identity recorded; independence label matches the real author/reviewer models",
+   "status": "PASS",
+   "detail": "reviewer=omni-a authors=['demo-model'] independent=True"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "8b UI shows the same independence wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "9 usage and call ledger displayed (calls + tokens from the persisted ledger)",
+   "status": "PASS",
+   "detail": "calls=5"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "9b unverified-output warning: project tests shown BLOCKED, never PASS",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "10a ready_for_approval emitted once; completed NOT yet emitted",
+   "status": "PASS",
+   "detail": "['ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "11a apply disabled until the explicit approval checkbox is ticked",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "11b server refuses apply without confirm:true",
+   "status": "PASS",
+   "detail": "status=403"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "11c denial leaves the working copy untouched",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "11d approve checkbox enables apply",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "13 apply through server-side change control; run completed",
+   "status": "PASS",
+   "detail": "{\"batchId\": \"batch-0bbdcc708174\", \"paths\": [\"src/a.js\", \"src/new.js\"], \"at\": 1797405216176, \"complete\": true}"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "14 resulting files are exactly the reviewed content",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "15 completed notification emitted exactly once, only after apply, and states tests were not run",
+   "status": "PASS",
+   "detail": "['completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "16 repeated run_list idempotent (state unchanged)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "17 release archive downloads, SHA-256 matches record, ZIP integrity ok",
+   "status": "PASS",
+   "detail": "ffb275fcfbd3"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "18 archive contains the applied changes; separate SHA-256 manifest artifact recorded",
+   "status": "PASS",
+   "detail": "['project/README.md', 'project/package.json', 'project/src/a.js', 'project/src/b.js', 'project/src/new.js']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "19 release_ready notification recorded",
+   "status": "PASS",
+   "detail": "['release_ready', 'completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "20 UI download button produces a file download",
+   "status": "PASS",
+   "detail": "project-release-2026-12-16.zip"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "21a unread notifications exist after lifecycle events",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "21b mark-read lowers unread count by one",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "800x1280",
+   "check": "23 no console/page errors during the whole flow",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "1 mission opened; RunPanel offered only for an APPROVED plan",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "2 run created; UI state equals persisted server state",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "2b mission is linked to the run (no detached run)",
+   "status": "PASS",
+   "detail": "[{\"runId\": \"run-bcd547472488\", \"title\": \"Update a.js and add new.js\", \"state\": \"created\", \"verification\": null, \"applied"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "3 plan generated: 2 subtasks shown with dependency t1 -> t2",
+   "status": "PASS",
+   "detail": "t2\tAdd new.js\teconomical\tt1\tPending\t\u2014\t0\tNot checked yet\tNot reviewed yet"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "3b plan came from the mock planner exactly once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "12 duplicate concurrent run_step executes subtask t1 at most once",
+   "status": "PASS",
+   "detail": "workers=1 attempts=1 statuses=[200, 409]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "4 progress survives a UI reload: step result displayed from persisted data",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5a pause persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5b paused run offers no \"Run next step\"",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5c resume persisted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5d cancel uses accessible alertdialog, focus lands on safe default",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5e dialog focus is keyboard-visible",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "5f Escape keeps the run (nothing cancelled)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "6 run all steps reaches awaiting_approval; UI == server",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "7a both subtasks accepted by independent review",
+   "status": "PASS",
+   "detail": "['accepted', 'accepted']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "7b deterministic checks recorded for each subtask",
+   "status": "PASS",
+   "detail": "[true, true]"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "8 reviewer identity recorded; independence label matches the real author/reviewer models",
+   "status": "PASS",
+   "detail": "reviewer=demo-model authors=['omni-a'] independent=True"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "8b UI shows the same independence wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "9 usage and call ledger displayed (calls + tokens from the persisted ledger)",
+   "status": "PASS",
+   "detail": "calls=5"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "9b unverified-output warning: project tests shown BLOCKED, never PASS",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "10a ready_for_approval emitted once; completed NOT yet emitted",
+   "status": "PASS",
+   "detail": "['ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "11a apply disabled until the explicit approval checkbox is ticked",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "11b server refuses apply without confirm:true",
+   "status": "PASS",
+   "detail": "status=403"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "11c denial leaves the working copy untouched",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "11d approve checkbox enables apply",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "13 apply through server-side change control; run completed",
+   "status": "PASS",
+   "detail": "{\"batchId\": \"batch-0bbdcc708174\", \"paths\": [\"src/a.js\", \"src/new.js\"], \"at\": 1797405220576, \"complete\": true}"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "14 resulting files are exactly the reviewed content",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "15 completed notification emitted exactly once, only after apply, and states tests were not run",
+   "status": "PASS",
+   "detail": "['completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "16 repeated run_list idempotent (state unchanged)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "17 release archive downloads, SHA-256 matches record, ZIP integrity ok",
+   "status": "PASS",
+   "detail": "70d5f340461b"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "18 archive contains the applied changes; separate SHA-256 manifest artifact recorded",
+   "status": "PASS",
+   "detail": "['project/README.md', 'project/package.json', 'project/src/a.js', 'project/src/b.js', 'project/src/new.js']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "19 release_ready notification recorded",
+   "status": "PASS",
+   "detail": "['release_ready', 'completed', 'ready_for_approval', 'resumed', 'paused', 'started']"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "20 UI download button produces a file download",
+   "status": "PASS",
+   "detail": "project-release-2026-12-16.zip"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "21a unread notifications exist after lifecycle events",
+   "status": "PASS",
+   "detail": "6"
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "21b mark-read lowers unread count by one",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "main",
+   "viewport": "390x844",
+   "check": "23 no console/page errors during the whole flow",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "cancel dialog traps Tab",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "\"Keep run\" leaves the run active",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "confirmed cancel persisted; UI feedback shows Cancelled",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "cancelled run offers no further controls except Refresh",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "stepping a cancelled run is refused or a no-op: no model call, state stays cancelled",
+   "status": "PASS",
+   "detail": "status=200 extra_calls=0"
+  },
+  {
+   "scenario": "cancel",
+   "viewport": "1280x900",
+   "check": "no completed/ready notification for a cancelled run",
+   "status": "PASS",
+   "detail": "['started']"
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "provider outage -> waiting_for_external_service (persisted); UI shows it",
+   "status": "PASS",
+   "detail": "{'reason': 'provider_exhausted', 'since': 1797405223441}"
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "waiting notification emitted once, truthful wording",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "outage shown with a Resume control, no fake progress",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "resume of a planning-stage outage returns the run to \"created\" (no plan existed); no success claimed",
+   "status": "PASS",
+   "detail": "created"
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "re-planning while the service is still down waits again (bounded, visible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "once the service returns, planning succeeds and the run proceeds",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "waiting",
+   "viewport": "1280x900",
+   "check": "single transient failure during a step is handled without losing the run",
+   "status": "PASS",
+   "detail": "waiting_external_service"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "run ends in a blocked state (never completed/awaiting_approval on bad output)",
+   "status": "PASS",
+   "detail": "needs_attention"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "UI shows the persisted blocked state",
+   "status": "PASS",
+   "detail": "Needs your attention"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "bounded attempts (not infinite retries)",
+   "status": "PASS",
+   "detail": "attempts=3 max=3"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "deterministic check failure recorded and visible",
+   "status": "PASS",
+   "detail": "{\"passed\": false, \"failed\": [\"parseable_json\"], \"notChecked\": 0}"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "NO false completion / approval notification",
+   "status": "PASS",
+   "detail": "['blocked', 'started']"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "blocked run still shows an error/needs-attention banner with a reason",
+   "status": "PASS",
+   "detail": "subtask_failed"
+  },
+  {
+   "scenario": "worker_bad",
+   "viewport": "1280x900",
+   "check": "server refuses to apply a run that is not awaiting_approval",
+   "status": "PASS",
+   "detail": "status=409"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "run ends in a blocked state (never completed/awaiting_approval on bad output)",
+   "status": "PASS",
+   "detail": "needs_attention"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "UI shows the persisted blocked state",
+   "status": "PASS",
+   "detail": "Needs your attention"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "bounded attempts (not infinite retries)",
+   "status": "PASS",
+   "detail": "attempts=3 max=3"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "deterministic check failure recorded and visible",
+   "status": "PASS",
+   "detail": "{\"passed\": false, \"failed\": [\"in_scope:package.json\"], \"notChecked\": 0}"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "out-of-scope write (package.json) never reaches the working copy",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "NO false completion / approval notification",
+   "status": "PASS",
+   "detail": "['blocked', 'started']"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "blocked run still shows an error/needs-attention banner with a reason",
+   "status": "PASS",
+   "detail": "subtask_failed"
+  },
+  {
+   "scenario": "worker_oob",
+   "viewport": "1280x900",
+   "check": "server refuses to apply a run that is not awaiting_approval",
+   "status": "PASS",
+   "detail": "status=409"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "run ends in a blocked state (never completed/awaiting_approval on bad output)",
+   "status": "PASS",
+   "detail": "needs_attention"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "UI shows the persisted blocked state",
+   "status": "PASS",
+   "detail": "Needs your attention"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "bounded attempts (not infinite retries)",
+   "status": "PASS",
+   "detail": "attempts=3 max=3"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "reviewer FAIL verdict and issue visible in the UI",
+   "status": "PASS",
+   "detail": "['FAIL', 'FAIL', 'FAIL']"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "NO false completion / approval notification",
+   "status": "PASS",
+   "detail": "['blocked', 'started']"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "blocked run still shows an error/needs-attention banner with a reason",
+   "status": "PASS",
+   "detail": "subtask_failed"
+  },
+  {
+   "scenario": "review_fail",
+   "viewport": "1280x900",
+   "check": "server refuses to apply a run that is not awaiting_approval",
+   "status": "PASS",
+   "detail": "status=409"
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "link failure on create is shown (persistent alert), not swallowed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "run exists (authoritative) but is NOT linked yet",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "repair while store still failing keeps the warning visible",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "repair after recovery links the run and clears the warning",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "reconcile is idempotent (no duplicate links, nothing re-repaired)",
+   "status": "PASS",
+   "detail": "{\"reconciled\": true, \"runs\": 1, \"repaired\": [], \"failed\": []}"
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "mission completion rules untouched: linking a run does not complete the mission",
+   "status": "PASS",
+   "detail": "draft"
+  },
+  {
+   "scenario": "linkage",
+   "viewport": "1280x900",
+   "check": "failure during a later step also surfaces the warning",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

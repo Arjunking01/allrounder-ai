@@ -1,0 +1,5 @@
+# Phase 3.2 changelog (v0.3.2)
+Added: `api/_lib/task-store.js` (adapters + TaskStore), `api/_lib/approvals.js`, `api/_lib/workspace-inspector.js`, `api/_lib/core-runner.js`, `api/core-action.js`, `GET /api/core-task`, `qa/` browser harness, `test/phase-32.test.js` (48 tests), docs.
+Changed: `core-task.js` (store-backed claim/replay/recovery, persistence, approval pause), `core.js` (tool planning, resume, cooperative cancel, denied/rejected tool verification), `gateway.js` (validateArgs, workspace scope, consequences), `approval-token.js` (task/scope/approval binding, nonce 16 bytes), `inference.js` (AbortSignal propagation, 499), `task-engine.js` (adopt, history-correct cancel), registry (per-agent tool lists), guardian label sanitizer allows `:` and `/`, UI approval card now calls the backend, browser history replaced by server history.
+Test change: `core-api-31` "GET not allowed" now asserts PUT→405 (GET is intentionally allowed for list/reload).
+Unchanged on purpose: workbook reading disabled, `xlsx@0.18.5` pin, shared provider routing, chat API.

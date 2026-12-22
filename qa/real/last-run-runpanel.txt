@@ -1,0 +1,44 @@
+PASS [1280x900] panel renders persisted run 
+PASS [1280x900] no horizontal page overflow 
+PASS [1280x900] linkWarning displayed with alert role 
+PASS [1280x900] failed repair keeps warning visible 
+PASS [1280x900] reconcile action sent to server 
+PASS [1280x900] cancel opens accessible alertdialog (not window.confirm) 
+PASS [1280x900] focus moves into dialog (safe default = keep) 
+PASS [1280x900] Tab is trapped inside dialog 
+PASS [1280x900] dialog touch targets >= 44px [[101.546875,44],[115.703125,44]]
+PASS [1280x900] Escape closes without cancelling 
+PASS [1280x900] focus returns to opener 
+PASS [1280x900] confirming sends run_cancel exactly once 
+PASS [1280x900] no native dialogs, no console errors 
+PASS [1280x900] successful repair clears the warning 
+PASS [800x1280] panel renders persisted run 
+PASS [800x1280] no horizontal page overflow 
+PASS [800x1280] linkWarning displayed with alert role 
+PASS [800x1280] failed repair keeps warning visible 
+PASS [800x1280] reconcile action sent to server 
+PASS [800x1280] cancel opens accessible alertdialog (not window.confirm) 
+PASS [800x1280] focus moves into dialog (safe default = keep) 
+PASS [800x1280] Tab is trapped inside dialog 
+PASS [800x1280] dialog touch targets >= 44px [[101.546875,44],[115.703125,44]]
+PASS [800x1280] Escape closes without cancelling 
+PASS [800x1280] focus returns to opener 
+PASS [800x1280] confirming sends run_cancel exactly once 
+PASS [800x1280] no native dialogs, no console errors 
+PASS [800x1280] successful repair clears the warning 
+PASS [390x844] panel renders persisted run 
+PASS [390x844] no horizontal page overflow 
+PASS [390x844] linkWarning displayed with alert role 
+PASS [390x844] failed repair keeps warning visible 
+PASS [390x844] reconcile action sent to server 
+PASS [390x844] cancel opens accessible alertdialog (not window.confirm) 
+PASS [390x844] focus moves into dialog (safe default = keep) 
+PASS [390x844] Tab is trapped inside dialog 
+PASS [390x844] dialog touch targets >= 44px [[101.546875,44],[115.703125,44]]
+PASS [390x844] Escape closes without cancelling 
+PASS [390x844] focus returns to opener 
+PASS [390x844] confirming sends run_cancel exactly once 
+PASS [390x844] no native dialogs, no console errors 
+PASS [390x844] successful repair clears the warning 
+
+42/42 checks passed (component-level, FAKE api, real Chromium)

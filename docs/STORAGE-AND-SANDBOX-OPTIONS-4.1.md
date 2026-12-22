@@ -1,0 +1,13 @@
+# Storage and sandbox options — researched 2026-12-08 from current vendor docs (nothing provisioned)
+
+## Durable metadata storage (missions, runs, skills, notifications, grants)
+| Option | Free tier (from vendor docs) | Consistency / fit | Cost beyond free | Verdict |
+|---|---|---|---|---|
+| **Upstash Redis** (direct or Vercel Marketplace) | Free plan: 250 MB data, 500K commands/month, 10 MB max request, 1 database, 10 GB bandwidth ([pricing](https://upstash.com/pricing/redis.md)) | Atomic single-key ops + Lua → fits our version-checked CAS contract | pay-as-you-go $0.20 per 100K commands | **Recommended.** Adapter implemented: `api/_lib/upstash-adapter.js`, opt-in `TASK_STORE=upstash` + `UPSTASH_REDIS_REST_URL/TOKEN` (or `KV_REST_API_URL/TOKEN`). Mocked tests PASS; **live test NOT DONE** (needs your database). |
+| Vercel Blob | Hobby: 1 GB storage, 10,000 simple ops, 2,000 advanced ops, 10 GB transfer; limits shared across the project; when exceeded access stops for 30 days, no charge ([docs](https://vercel.com/docs/vercel-blob/usage-and-pricing)). Rate limits Hobby: 20 simple/s, 15 advanced/s | Object store, no compare-and-set → unsuitable for mission/run records; suitable for ZIP/artifact bytes | Pro: usage-based | Candidate for **artifact bytes** (release ZIPs). Adapter NOT implemented. |
+| Local file adapter (existing) | n/a | Same-host only; not shared across Vercel instances | — | Fine for Termux/self-hosted; not for Vercel. |
+Approval needed from you to create the Upstash database (free) — no account or resource was created. Note: one Upstash free database = 500K commands/month; a run step costs roughly 10–40 commands, so budget is ample for personal use but monitor it.
+
+## Isolated execution sandbox (project tests/builds)
+**Vercel Sandbox** ([pricing/limits](https://vercel.com/docs/vercel-sandbox/pricing), updated 2026-09-10): Hobby includes 5 h Active CPU/month, 420 GB-h memory, 5,000 creations, 20 GB data transfer; 10 concurrent sandboxes; max session 45 min; up to 4 vCPU/8 GB; once the quota is exceeded creation is **paused (not billed)** for 30 days. Fits npm install + test + build for modest projects. **Not implemented**: a runner would need the Vercel Sandbox SDK (a new dependency; could not be installed here) and your explicit approval/authentication. Until then project tests/builds are **BLOCKED** and the app reports them as such. Interim workflow: download the release ZIP, run `npm ci && npm test && npm run build` locally (e.g. Termux/PC) and attach results.
+Design constraints for the future runner: disposable sandbox per run, no secrets passed in, network allow-list for package registries, 5–10 min timeout, output size cap, results stored as evidence with `executed_in: sandbox` provenance.

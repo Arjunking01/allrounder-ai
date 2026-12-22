@@ -1,0 +1,7 @@
+# Phase 3.6 changelog (v0.3.6)
+- `src/style.css`: appended Phase 3.6 block — 44 CSS px min-height/min-width on all interactive controls under `(pointer: coarse), (max-width: 1100px)`, adding the previously missed `.attach`/`.send` (base size), `.suggestions button`, `.chat-item > button`, `.provider-row` controls, bare buttons/selects, checkboxes and text inputs. Before: Phase 3.5 listed only some classes, and the QA only checked 40 px. After: CSS rule + 44 px QA agree. **Rendered measurement NOT TESTED** (no bundle build possible).
+- `qa/real/config.mjs` (new): configurable Playwright/Chromium/base-URL resolution, loopback-only URL guard, `touchTargetProbe`. `qa/real/qa.mjs`: no `/opt` paths, BLOCKED exit 2, preflight of served bundle, 44 px check measured at two points, refuses vacuous pass. `qa/real/server.mjs`: loopback-only, `QA_PORT`, refuses Vercel env.
+- `qa/real/README.md` (new), `package.json`: `qa:real` script, version 0.3.6 (lockfile untouched; its root version field was already stale at 0.3.0).
+- `SECURITY.md`: current status first and labelled; all older material under a "HISTORICAL RECORD — SUPERSEDED" banner with inline SUPERSEDED markers. README updated.
+- `test/phase-36.test.js` (10 tests): QA config/BLOCKED behaviour, production-URL refusal, no 40 px / `/opt` regressions, probe logic, CSS coverage, SECURITY.md structure, workbook-disabled guard.
+- Not changed: auth/session, approvals, FileAdapter, agents, routing, workbook code, dependencies, lockfile.

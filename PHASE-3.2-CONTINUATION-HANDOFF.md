@@ -1,0 +1,5 @@
+# Phase 3.2 → next continuation
+Start: extract the 3.2 ZIP, `npm ci` (needs network), `npm test` (expect 242), `npm run build`, then run `node qa/build.mjs` style browser QA against a Preview with the real vite bundle on an actual tablet.
+Highest-value next steps: (1) owner-approved shared store adapter → real global idempotency/nonces/durable history/session revocation; (2) real vite build + device QA; (3) live inference smoke test on a Preview with server-side credentials; (4) expose manual provider/model selection in CORE UI using the existing `/api/models` catalogue; (5) Vercel Firewall login rate limit (owner); (6) patched SheetJS ≥0.20.2 verification before Data & Excel; (7) Knowledge & Memory agent.
+Do not: claim global idempotency, deploy to Production, re-enable xlsx reading, or add write/exec tools without a new approval design.
+Known gaps: logout does not revoke cookies; no session rotation; missing-Origin requests accepted; pending approvals never auto-expire the task (user cancels); `workspace.search` content goes to provider after approval; research agent has no real web tool.

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ALLROUNDER Companion</title>
+<style>body{font:14px system-ui;width:340px;padding:12px}button{min-height:40px;margin:4px 0;width:100%}input{width:100%;box-sizing:border-box;min-height:36px}.m{color:#555;font-size:12px}</style>
+<h3>ALLROUNDER Companion <small>(prototype)</small></h3>
+<label>ALLROUNDER AI address <input id="base" placeholder="https://your-app.vercel.app"></label>
+<label>Mission ID <input id="mid"></label>
+<button id="load">Load approved browser tasks</button>
+<select id="jobs" aria-label="Approved browser tasks" style="width:100%;min-height:36px"></select>
+<button id="insert">1 · Insert approved prompt into this tab</button>
+<button id="sent">2 · I pressed Send myself</button>
+<button id="collect">3 · Collect the visible response</button>
+<p id="out" class="m" role="status" aria-live="polite">Open the AI site tab (already signed in) first. Nothing is sent without you.</p>
+<script src="popup.js"></script>

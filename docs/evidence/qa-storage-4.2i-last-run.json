@@ -1,0 +1,1421 @@
+{
+ "harness": "qa/real/qa-storage.py",
+ "mode": "REAL production bundle + REAL api handlers + REAL TursoAdapter over MOCKED Hrana/SQLite emulator (NOT live Turso)",
+ "browser": "Chromium 158.0.8127.107",
+ "playwright": "python",
+ "viewports": [
+  "1280x900",
+  "800x1280",
+  "390x844"
+ ],
+ "finishedAt": "2026-12-11T07:11:21.052899Z",
+ "seconds": 85,
+ "passed": 200,
+ "failed": 0,
+ "total": 200,
+ "externalRequests": [
+  "https://fonts.googleapis.com"
+ ],
+ "results": [
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "healthy: adapter, durability and sharing wording is truthful",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 last success: 7:09:57 AM\nNot a live-service certification: this"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "healthy: does not claim live verification or leak URL/credentials",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 las"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "quota: shown as quota exhaustion (provider-reported), not as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: free-plan quota exhausted (as reported by the storage provider). Storage-dependent work cannot continue until the quota resets or the owner changes the plan. No mission has been recorded as paused by this server process.\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "rate limit: plain 429 is NOT reported as quota exhaustion",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_rate_limited \u00b7 last success: 7:09:57 AM\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "auth failure: reported as failed, no token/host leaked",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: credentials rejected or store unusable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_auth_failed \u00b7 last success: 7:09"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "unavailable (503): not reported as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_unavailable \u00b7 last success: 7:09:59 AM\nN"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "recovery: healthy again after the fault clears",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_"
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "total outage: an error is shown (fail closed, no fallback to memory)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "total outage: stale \"verified reachable\" badge is NOT left on screen",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "1280x900",
+   "check": "total outage: recovers after the store returns",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: "
+  },
+  {
+   "scenario": "local",
+   "viewport": "1280x900",
+   "check": "local mode: honest wording (not durable, this process only, not shared)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nLocal-only (lost on restart).\nAdapter: memory (in use)\nDurable: no \u00b7 Shared across instances: no (this process only)\nAtomic updates: yes \u00b7 Recovery: no\nReachability: not checked\nNot a live-service certification: this is a status check only.\nCheck no"
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export: download delivered with the documented filename",
+   "status": "PASS",
+   "detail": "allrounder-metadata-export.json"
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export: complete, not truncated, count matches records and server state (600+ records = multi-page)",
+   "status": "PASS",
+   "detail": "{\"complete\": true, \"truncated\": false, \"pages\": 19, \"pageSize\": 500, \"scannedRecords\": 605, \"duplicatesDropped\": 0, \"perPrefix\": {\"mission:\": 2, \"task:\": 0, \"notif:\": 600, \"notifdedupe:\": 0, \"grant:\": 0, \"orun:\": 0, \"skill:\": 0, \"idem:\": 0,"
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export: checksum recomputed independently (Python) equals the bundle checksum",
+   "status": "PASS",
+   "detail": "7327b76b6326c1c0"
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export: owner isolation (no other-owner record) and no secrets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export: UI reports the true count and checksum prefix",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "export",
+   "viewport": "1280x900",
+   "check": "export failure: alert shown, no file downloaded, no \"Exported\" success text",
+   "status": "PASS",
+   "detail": "Storage request failed (503: service unavailable) (storage_unavailable)"
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: non-JSON file rejected with an alert, no preview",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: wrong schema -> \"Cannot import: unknown_schema\"",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: tampered checksum rejected",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: another owner's bundle rejected (owner_mismatch) and nothing written",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: valid preview states the exact record count and zero overwrites; nothing written yet",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: confirmation result reports 3 new",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: persisted state matches the UI (3 records written, journal complete)",
+   "status": "PASS",
+   "detail": "[{\"journalId\": \"8d2640597480-d50097ed\", \"status\": \"complete\", \"ops\": {\"planned\": 0, \"intent\": 0, \"confirmed\": 3, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": null, \"leaseActive\": false, \"starte"
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: duplicate import is idempotent (0 new, 3 unchanged)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: conflict is detected in the preview; Import is disabled until overwrite is approved",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: conflicting record is unchanged before approval",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import: approved overwrite applied and reported (1 overwritten)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "import persistence failure: no success claim, alert shown, nothing half-written",
+   "status": "PASS",
+   "detail": "rts\n\nRecovery reads your stored records and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "1280x900",
+   "check": "ownership: a second session is a distinct owner with an empty view of the first owner's records",
+   "status": "PASS",
+   "detail": "e77b1be6856072b632d7876c"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "listing: an interrupted import (cut off) is listed with truthful counts",
+   "status": "PASS",
+   "detail": "tomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:10:09 UTC \u00b7 id 39d1a130a77c-3\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never app"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "listing: only this owner's journals are shown (other owner's interrupted import is invisible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "preview: recovery preview region appears and describes a non-atomic, read-only snapshot",
+   "status": "PASS",
+   "detail": "nly \u2014 the records are read again when you confirm.\nReconcile journal (does not change data)\nRoll back import\nWould remove records this import created: 2 (notif:\u2039you\u203a:qa-applying_expired-2, notif:\u2039you\u203a:qa-applying_expired-1)\nNever applied by this import: 2 (notif:\u2039you\u203a:qa-applying_expired-4, notif:\u2039you\u203a:qa-applying_expired-3)\nRollback changes your data one record at a time. It is resumable but NOT "
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "preview: is read-only (journal and data unchanged on the server)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "isolation: another owner's journal id cannot be previewed (journal_not_found)",
+   "status": "PASS",
+   "detail": "404 {\"error\": \"No such import journal.\", \"code\": \"journal_not_found\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "duplicate action: double activation sends ONE reconcile request",
+   "status": "PASS",
+   "detail": "1 requests"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "reconcile: outcome says saved and the stored journal agrees (interrupted, op settled)",
+   "status": "PASS",
+   "detail": "led, 2 still not applied or in conflict. Saved: the stored journal shows this status.\n\nInterrupted \u2014 journal reconciled \u00b7 2026-12-11 07:10:09 UTC \u00b7 id 39d1a130a77c-3\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "reload: recovery list is rebuilt from stored state (reconciled import still shown)",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:10:09 UTC \u00b7 id 39d1a130a77c-3\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice",
+   "status": "PASS",
+   "detail": "Keep the data as it is"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: fully inside the viewport (not clipped) or scrollable",
+   "status": "PASS",
+   "detail": "{\"x\": 410, \"y\": 291.5, \"width\": 460, \"height\": 317}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: touch targets >= 44px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: Tab is trapped inside the dialog",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: Escape closes it and nothing was rolled back",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "dialog: focus returns to the control that opened it",
+   "status": "PASS",
+   "detail": "Roll back import\u2026"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lost response: UI says nothing is claimed as recovered and tells the user to Refresh",
+   "status": "PASS",
+   "detail": "not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nFailed to fetch. Nothing is claimed as recovered. Press Refresh to see the stored state.\n\nNo interrupted imports. Tick \u201cShow all imports\u201d to see completed ones."
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed",
+   "status": "PASS",
+   "detail": "browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently",
+   "status": "PASS",
+   "detail": "server attempts=3 browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lost response: the server DID complete the rollback (state reconstructed from storage)",
+   "status": "PASS",
+   "detail": "{\"journalId\": \"39d1a130a77c-33199f9c\", \"status\": \"rolled_back\", \"ops\": {\"planned\": 2, \"intent\": 0, \"confirmed\": 2, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": {\"state\": \"complete\", \"restored\":"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lost response: after Refresh the list shows \"Rolled back\"",
+   "status": "PASS",
+   "detail": " Refresh to see the stored state.\n\nRolled back \u00b7 2026-12-11 07:10:09 UTC \u00b7 id 39d1a130a77c-3\nThis import was undone from the journal. The journal is kept as evidence.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "idempotent: repeating the rollback reports alreadyRolledBack and changes nothing",
+   "status": "PASS",
+   "detail": "{\"result\": {\"status\": \"rolled_back\", \"alreadyRolledBack\": true, \"restored\": [], \"removed\": [\"notif:64c2e9fba4eec56aa684f3f2:qa-applying_expired-2\", \"notif:64c2e9fba4eec56aa684f3f2:qa-applying_expired-"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lease: an import with a live lease is \"still running\" and cannot be recovered yet",
+   "status": "PASS",
+   "detail": " state.\n\nImport still running \u00b7 2026-12-11 07:10:15 UTC \u00b7 id 206ca577abe9-2\nThe import holds a live lease, so nothing can be recovered yet. Refresh in about a minute.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lease: the server also refuses to roll back while the lease is live (409 import_in_progress)",
+   "status": "PASS",
+   "detail": "409 {\"error\": \"The import is still running; roll back after it ends.\", \"code\": \"import_in_progress\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "lease: after the lease expires the import becomes recoverable",
+   "status": "PASS",
+   "detail": " \u00b7 2026-12-11 07:10:15 UTC \u00b7 id 206ca577abe9-2\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "conflict: reconcile reports the conflict honestly",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:10:16 UTC \u00b7 id cc6f9231aca7-9\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "conflict: rollback leaves the other writer's change untouched and says so",
+   "status": "PASS",
+   "detail": "Rollback result: rolled back \u2014 0 restored, 1 removed, 0 not touched. Saved: the stored journal shows this status.\n\nRolled back \u00b7 2026-12-11 07:10:16 UTC \u00b7 id cc6f9231aca7-9\nThis import was undone from the journal. The journal is kept as evidence.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "1280x900",
+   "check": "quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged",
+   "status": "PASS",
+   "detail": "ed state.\n\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:10:19 UTC \u00b7 id fa477d367082-f\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "security",
+   "viewport": "1280x900",
+   "check": "unauthorized: every storage GET/POST is refused without a session (401)",
+   "status": "PASS",
+   "detail": "[401, 401, 401, 401, 401, 401, 401]"
+  },
+  {
+   "scenario": "security",
+   "viewport": "1280x900",
+   "check": "no implicit consent: import without confirm:true is refused",
+   "status": "PASS",
+   "detail": "400 {'error': 'Import needs explicit confirmation.', 'code': 'confirmation_required'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "1280x900",
+   "check": "input validation: malformed journal id rejected (400 invalid_journal_id)",
+   "status": "PASS",
+   "detail": "400 {'error': 'A valid journalId is required.', 'code': 'invalid_journal_id'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "1280x900",
+   "check": "invalid credentials fail closed (503, no memory fallback, no secret in body)",
+   "status": "PASS",
+   "detail": "503 {\"error\": \"Your session could not be verified right now. Nothing was run and you are still signed in. Try again in a moment.\", \"code\": \"session_verification_una"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "1280x900",
+   "check": "responsive: no horizontal overflow (page or panel) with recovery preview open",
+   "status": "PASS",
+   "detail": "{'doc': 0, 'panel': 0}"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "1280x900",
+   "check": "touch targets: every visible control in the storage panel is >= 44 x 44 CSS px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "1280x900",
+   "check": "keyboard: Check now, Export metadata and the import file control are all reachable by Tab",
+   "status": "PASS",
+   "detail": "['Check now', 'Export metadata', 'Preview import', 'Refresh', 'Show all imports', 'Review recovery', 'Reconcile journal (does not ', 'Roll back import\u2026', 'Close preview', 'New server mission', 'Recover interrupted', 'Export JSON', 'Create your first mission', 'What should the agent do?']"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "1280x900",
+   "check": "keyboard: every focused control shows a visible focus indicator",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "1280x900",
+   "check": "keyboard: pressing Space on the focused import control opens the file chooser",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "healthy: adapter, durability and sharing wording is truthful",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 last success: 7:10:24 AM\nNot a live-service certification: this"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "healthy: does not claim live verification or leak URL/credentials",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 las"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "quota: shown as quota exhaustion (provider-reported), not as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: free-plan quota exhausted (as reported by the storage provider). Storage-dependent work cannot continue until the quota resets or the owner changes the plan. No mission has been recorded as paused by this server process.\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "rate limit: plain 429 is NOT reported as quota exhaustion",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_rate_limited \u00b7 last success: 7:10:25 AM\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "auth failure: reported as failed, no token/host leaked",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: credentials rejected or store unusable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_auth_failed \u00b7 last success: 7:10"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "unavailable (503): not reported as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_unavailable \u00b7 last success: 7:10:26 AM\nN"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "recovery: healthy again after the fault clears",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_"
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "total outage: an error is shown (fail closed, no fallback to memory)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "total outage: stale \"verified reachable\" badge is NOT left on screen",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "800x1280",
+   "check": "total outage: recovers after the store returns",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: "
+  },
+  {
+   "scenario": "local",
+   "viewport": "800x1280",
+   "check": "local mode: honest wording (not durable, this process only, not shared)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nLocal-only (lost on restart).\nAdapter: memory (in use)\nDurable: no \u00b7 Shared across instances: no (this process only)\nAtomic updates: yes \u00b7 Recovery: no\nReachability: not checked\nNot a live-service certification: this is a status check only.\nCheck no"
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export: download delivered with the documented filename",
+   "status": "PASS",
+   "detail": "allrounder-metadata-export.json"
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export: complete, not truncated, count matches records and server state (600+ records = multi-page)",
+   "status": "PASS",
+   "detail": "{\"complete\": true, \"truncated\": false, \"pages\": 19, \"pageSize\": 500, \"scannedRecords\": 605, \"duplicatesDropped\": 0, \"perPrefix\": {\"mission:\": 2, \"task:\": 0, \"notif:\": 600, \"notifdedupe:\": 0, \"grant:\": 0, \"orun:\": 0, \"skill:\": 0, \"idem:\": 0,"
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export: checksum recomputed independently (Python) equals the bundle checksum",
+   "status": "PASS",
+   "detail": "54b5195002b6cb99"
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export: owner isolation (no other-owner record) and no secrets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export: UI reports the true count and checksum prefix",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "export",
+   "viewport": "800x1280",
+   "check": "export failure: alert shown, no file downloaded, no \"Exported\" success text",
+   "status": "PASS",
+   "detail": "Storage request failed (503: service unavailable) (storage_unavailable)"
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: non-JSON file rejected with an alert, no preview",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: wrong schema -> \"Cannot import: unknown_schema\"",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: tampered checksum rejected",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: another owner's bundle rejected (owner_mismatch) and nothing written",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: valid preview states the exact record count and zero overwrites; nothing written yet",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: confirmation result reports 3 new",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: persisted state matches the UI (3 records written, journal complete)",
+   "status": "PASS",
+   "detail": "[{\"journalId\": \"fb23a90249fe-43793554\", \"status\": \"complete\", \"ops\": {\"planned\": 0, \"intent\": 0, \"confirmed\": 3, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": null, \"leaseActive\": false, \"starte"
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: duplicate import is idempotent (0 new, 3 unchanged)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: conflict is detected in the preview; Import is disabled until overwrite is approved",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: conflicting record is unchanged before approval",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import: approved overwrite applied and reported (1 overwritten)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "import persistence failure: no success claim, alert shown, nothing half-written",
+   "status": "PASS",
+   "detail": "rts\n\nRecovery reads your stored records and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "800x1280",
+   "check": "ownership: a second session is a distinct owner with an empty view of the first owner's records",
+   "status": "PASS",
+   "detail": "190c7a95299e9e639c8537c8"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "listing: an interrupted import (cut off) is listed with truthful counts",
+   "status": "PASS",
+   "detail": "tomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:10:36 UTC \u00b7 id 35a826adad3f-8\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never app"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "listing: only this owner's journals are shown (other owner's interrupted import is invisible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "preview: recovery preview region appears and describes a non-atomic, read-only snapshot",
+   "status": "PASS",
+   "detail": "nly \u2014 the records are read again when you confirm.\nReconcile journal (does not change data)\nRoll back import\nWould remove records this import created: 2 (notif:\u2039you\u203a:qa-applying_expired-2, notif:\u2039you\u203a:qa-applying_expired-1)\nNever applied by this import: 2 (notif:\u2039you\u203a:qa-applying_expired-4, notif:\u2039you\u203a:qa-applying_expired-3)\nRollback changes your data one record at a time. It is resumable but NOT "
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "preview: is read-only (journal and data unchanged on the server)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "isolation: another owner's journal id cannot be previewed (journal_not_found)",
+   "status": "PASS",
+   "detail": "404 {\"error\": \"No such import journal.\", \"code\": \"journal_not_found\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "duplicate action: double activation sends ONE reconcile request",
+   "status": "PASS",
+   "detail": "1 requests"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "reconcile: outcome says saved and the stored journal agrees (interrupted, op settled)",
+   "status": "PASS",
+   "detail": "led, 2 still not applied or in conflict. Saved: the stored journal shows this status.\n\nInterrupted \u2014 journal reconciled \u00b7 2026-12-11 07:10:36 UTC \u00b7 id 35a826adad3f-8\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "reload: recovery list is rebuilt from stored state (reconciled import still shown)",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:10:36 UTC \u00b7 id 35a826adad3f-8\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice",
+   "status": "PASS",
+   "detail": "Keep the data as it is"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: fully inside the viewport (not clipped) or scrollable",
+   "status": "PASS",
+   "detail": "{\"x\": 170, \"y\": 481.5, \"width\": 460, \"height\": 317}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: touch targets >= 44px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: Tab is trapped inside the dialog",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: Escape closes it and nothing was rolled back",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "dialog: focus returns to the control that opened it",
+   "status": "PASS",
+   "detail": "Roll back import\u2026"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lost response: UI says nothing is claimed as recovered and tells the user to Refresh",
+   "status": "PASS",
+   "detail": "not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nFailed to fetch. Nothing is claimed as recovered. Press Refresh to see the stored state.\n\nNo interrupted imports. Tick \u201cShow all imports\u201d to see completed ones."
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed",
+   "status": "PASS",
+   "detail": "browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently",
+   "status": "PASS",
+   "detail": "server attempts=3 browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lost response: the server DID complete the rollback (state reconstructed from storage)",
+   "status": "PASS",
+   "detail": "{\"journalId\": \"35a826adad3f-8e596703\", \"status\": \"rolled_back\", \"ops\": {\"planned\": 2, \"intent\": 0, \"confirmed\": 2, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": {\"state\": \"complete\", \"restored\":"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lost response: after Refresh the list shows \"Rolled back\"",
+   "status": "PASS",
+   "detail": " Refresh to see the stored state.\n\nRolled back \u00b7 2026-12-11 07:10:36 UTC \u00b7 id 35a826adad3f-8\nThis import was undone from the journal. The journal is kept as evidence.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "idempotent: repeating the rollback reports alreadyRolledBack and changes nothing",
+   "status": "PASS",
+   "detail": "{\"result\": {\"status\": \"rolled_back\", \"alreadyRolledBack\": true, \"restored\": [], \"removed\": [\"notif:11a94a34863afed476376e2c:qa-applying_expired-2\", \"notif:11a94a34863afed476376e2c:qa-applying_expired-"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lease: an import with a live lease is \"still running\" and cannot be recovered yet",
+   "status": "PASS",
+   "detail": " state.\n\nImport still running \u00b7 2026-12-11 07:10:42 UTC \u00b7 id 6e47951feb91-2\nThe import holds a live lease, so nothing can be recovered yet. Refresh in about a minute.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lease: the server also refuses to roll back while the lease is live (409 import_in_progress)",
+   "status": "PASS",
+   "detail": "409 {\"error\": \"The import is still running; roll back after it ends.\", \"code\": \"import_in_progress\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "lease: after the lease expires the import becomes recoverable",
+   "status": "PASS",
+   "detail": " \u00b7 2026-12-11 07:10:42 UTC \u00b7 id 6e47951feb91-2\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "conflict: reconcile reports the conflict honestly",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:10:43 UTC \u00b7 id 3f26407aa244-d\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "conflict: rollback leaves the other writer's change untouched and says so",
+   "status": "PASS",
+   "detail": "Rollback result: rolled back \u2014 0 restored, 1 removed, 0 not touched. Saved: the stored journal shows this status.\n\nRolled back \u00b7 2026-12-11 07:10:43 UTC \u00b7 id 3f26407aa244-d\nThis import was undone from the journal. The journal is kept as evidence.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "800x1280",
+   "check": "quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged",
+   "status": "PASS",
+   "detail": "ed state.\n\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:10:46 UTC \u00b7 id c1d305316d2a-d\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "security",
+   "viewport": "800x1280",
+   "check": "unauthorized: every storage GET/POST is refused without a session (401)",
+   "status": "PASS",
+   "detail": "[401, 401, 401, 401, 401, 401, 401]"
+  },
+  {
+   "scenario": "security",
+   "viewport": "800x1280",
+   "check": "no implicit consent: import without confirm:true is refused",
+   "status": "PASS",
+   "detail": "400 {'error': 'Import needs explicit confirmation.', 'code': 'confirmation_required'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "800x1280",
+   "check": "input validation: malformed journal id rejected (400 invalid_journal_id)",
+   "status": "PASS",
+   "detail": "400 {'error': 'A valid journalId is required.', 'code': 'invalid_journal_id'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "800x1280",
+   "check": "invalid credentials fail closed (503, no memory fallback, no secret in body)",
+   "status": "PASS",
+   "detail": "503 {\"error\": \"Your session could not be verified right now. Nothing was run and you are still signed in. Try again in a moment.\", \"code\": \"session_verification_una"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "800x1280",
+   "check": "responsive: no horizontal overflow (page or panel) with recovery preview open",
+   "status": "PASS",
+   "detail": "{'doc': 0, 'panel': 0}"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "800x1280",
+   "check": "touch targets: every visible control in the storage panel is >= 44 x 44 CSS px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "800x1280",
+   "check": "keyboard: Check now, Export metadata and the import file control are all reachable by Tab",
+   "status": "PASS",
+   "detail": "['Check now', 'Export metadata', 'Preview import', 'Refresh', 'Show all imports', 'Review recovery', 'Reconcile journal (does not ', 'Roll back import\u2026', 'Close preview', 'New server mission', 'Recover interrupted', 'Export JSON', 'Create your first mission', 'What should the agent do?']"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "800x1280",
+   "check": "keyboard: every focused control shows a visible focus indicator",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "800x1280",
+   "check": "keyboard: pressing Space on the focused import control opens the file chooser",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "healthy: adapter, durability and sharing wording is truthful",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 last success: 7:10:52 AM\nNot a live-service certification: this"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "healthy: does not claim live verification or leak URL/credentials",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: yes \u00b7 las"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "quota: shown as quota exhaustion (provider-reported), not as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: free-plan quota exhausted (as reported by the storage provider). Storage-dependent work cannot continue until the quota resets or the owner changes the plan. No mission has been recorded as paused by this server process.\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "rate limit: plain 429 is NOT reported as quota exhaustion",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_rate_limited \u00b7 last success: 7:10:52 AM\n"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "auth failure: reported as failed, no token/host leaked",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nFailed: credentials rejected or store unusable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_auth_failed \u00b7 last success: 7:10"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "unavailable (503): not reported as healthy",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_unavailable \u00b7 last success: 7:10:54 AM\nN"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "recovery: healthy again after the fault clears",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nConfigured, but not verified reachable.\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: yes \u00b7 Recovery: yes\nReachable: no \u00b7 last failure: storage_"
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "total outage: an error is shown (fail closed, no fallback to memory)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "total outage: stale \"verified reachable\" badge is NOT left on screen",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nStorage status could not be checked\nThe last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.\nCheck now\nExport metadata\nPreview import\n\nYour session could not be verified right now. Nothing "
+  },
+  {
+   "scenario": "status",
+   "viewport": "390x844",
+   "check": "total outage: recovers after the store returns",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nDurable and shared across instances (verified reachable).\nAdapter: turso-libsql (in use)\nDurable: yes \u00b7 Shared across instances: yes\nAtomic updates: "
+  },
+  {
+   "scenario": "local",
+   "viewport": "390x844",
+   "check": "local mode: honest wording (not durable, this process only, not shared)",
+   "status": "PASS",
+   "detail": "\ud83d\uddc4\ufe0f Storage\nLocal-only (lost on restart).\nAdapter: memory (in use)\nDurable: no \u00b7 Shared across instances: no (this process only)\nAtomic updates: yes \u00b7 Recovery: no\nReachability: not checked\nNot a live-service certification: this is a status check only.\nCheck no"
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export: download delivered with the documented filename",
+   "status": "PASS",
+   "detail": "allrounder-metadata-export.json"
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export: complete, not truncated, count matches records and server state (600+ records = multi-page)",
+   "status": "PASS",
+   "detail": "{\"complete\": true, \"truncated\": false, \"pages\": 19, \"pageSize\": 500, \"scannedRecords\": 605, \"duplicatesDropped\": 0, \"perPrefix\": {\"mission:\": 2, \"task:\": 0, \"notif:\": 600, \"notifdedupe:\": 0, \"grant:\": 0, \"orun:\": 0, \"skill:\": 0, \"idem:\": 0,"
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export: checksum recomputed independently (Python) equals the bundle checksum",
+   "status": "PASS",
+   "detail": "60f672429f9c29b6"
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export: owner isolation (no other-owner record) and no secrets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export: UI reports the true count and checksum prefix",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "export",
+   "viewport": "390x844",
+   "check": "export failure: alert shown, no file downloaded, no \"Exported\" success text",
+   "status": "PASS",
+   "detail": "Storage request failed (503: service unavailable) (storage_unavailable)"
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: non-JSON file rejected with an alert, no preview",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: wrong schema -> \"Cannot import: unknown_schema\"",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: tampered checksum rejected",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: another owner's bundle rejected (owner_mismatch) and nothing written",
+   "status": "PASS",
+   "detail": "mic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: valid preview states the exact record count and zero overwrites; nothing written yet",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: confirmation result reports 3 new",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: persisted state matches the UI (3 records written, journal complete)",
+   "status": "PASS",
+   "detail": "[{\"journalId\": \"43e313a462d8-c20d4f82\", \"status\": \"complete\", \"ops\": {\"planned\": 0, \"intent\": 0, \"confirmed\": 3, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": null, \"leaseActive\": false, \"starte"
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: duplicate import is idempotent (0 new, 3 unchanged)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: conflict is detected in the preview; Import is disabled until overwrite is approved",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: conflicting record is unchanged before approval",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import: approved overwrite applied and reported (1 overwritten)",
+   "status": "PASS",
+   "detail": "and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "import persistence failure: no success claim, alert shown, nothing half-written",
+   "status": "PASS",
+   "detail": "rts\n\nRecovery reads your stored records and the import journal. It is not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nNo imports have been recorded."
+  },
+  {
+   "scenario": "import",
+   "viewport": "390x844",
+   "check": "ownership: a second session is a distinct owner with an empty view of the first owner's records",
+   "status": "PASS",
+   "detail": "99cba5709934fb266ee4457c"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "listing: an interrupted import (cut off) is listed with truthful counts",
+   "status": "PASS",
+   "detail": "tomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:11:05 UTC \u00b7 id f878bda42140-d\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never app"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "listing: only this owner's journals are shown (other owner's interrupted import is invisible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "preview: recovery preview region appears and describes a non-atomic, read-only snapshot",
+   "status": "PASS",
+   "detail": "nly \u2014 the records are read again when you confirm.\nReconcile journal (does not change data)\nRoll back import\nWould remove records this import created: 2 (notif:\u2039you\u203a:qa-applying_expired-2, notif:\u2039you\u203a:qa-applying_expired-1)\nNever applied by this import: 2 (notif:\u2039you\u203a:qa-applying_expired-4, notif:\u2039you\u203a:qa-applying_expired-3)\nRollback changes your data one record at a time. It is resumable but NOT "
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "preview: is read-only (journal and data unchanged on the server)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "isolation: another owner's journal id cannot be previewed (journal_not_found)",
+   "status": "PASS",
+   "detail": "404 {\"error\": \"No such import journal.\", \"code\": \"journal_not_found\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "duplicate action: double activation sends ONE reconcile request",
+   "status": "PASS",
+   "detail": "1 requests"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "reconcile: outcome says saved and the stored journal agrees (interrupted, op settled)",
+   "status": "PASS",
+   "detail": "led, 2 still not applied or in conflict. Saved: the stored journal shows this status.\n\nInterrupted \u2014 journal reconciled \u00b7 2026-12-11 07:11:05 UTC \u00b7 id f878bda42140-d\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "reload: recovery list is rebuilt from stored state (reconciled import still shown)",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:11:05 UTC \u00b7 id f878bda42140-d\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice",
+   "status": "PASS",
+   "detail": "Keep the data as it is"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: fully inside the viewport (not clipped) or scrollable",
+   "status": "PASS",
+   "detail": "{\"x\": 16, \"y\": 242.5, \"width\": 358, \"height\": 359}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: touch targets >= 44px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: Tab is trapped inside the dialog",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: Escape closes it and nothing was rolled back",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "dialog: focus returns to the control that opened it",
+   "status": "PASS",
+   "detail": "Roll back import\u2026"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lost response: UI says nothing is claimed as recovered and tells the user to Refresh",
+   "status": "PASS",
+   "detail": "not an atomic rollback: records are restored one at a time, and anything changed since the import is left alone.\n\nRefresh\nShow all imports\n\nFailed to fetch. Nothing is claimed as recovered. Press Refresh to see the stored state.\n\nNo interrupted imports. Tick \u201cShow all imports\u201d to see completed ones."
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed",
+   "status": "PASS",
+   "detail": "browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently",
+   "status": "PASS",
+   "detail": "server attempts=3 browser_events=['request', 'failed']"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lost response: the server DID complete the rollback (state reconstructed from storage)",
+   "status": "PASS",
+   "detail": "{\"journalId\": \"f878bda42140-d32dd695\", \"status\": \"rolled_back\", \"ops\": {\"planned\": 2, \"intent\": 0, \"confirmed\": 2, \"conflict\": 0, \"skipped_identical\": 0}, \"rollback\": {\"state\": \"complete\", \"restored\":"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lost response: after Refresh the list shows \"Rolled back\"",
+   "status": "PASS",
+   "detail": " Refresh to see the stored state.\n\nRolled back \u00b7 2026-12-11 07:11:05 UTC \u00b7 id f878bda42140-d\nThis import was undone from the journal. The journal is kept as evidence.\n2 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "idempotent: repeating the rollback reports alreadyRolledBack and changes nothing",
+   "status": "PASS",
+   "detail": "{\"result\": {\"status\": \"rolled_back\", \"alreadyRolledBack\": true, \"restored\": [], \"removed\": [\"notif:d1a07c0c3b4a382101275b4a:qa-applying_expired-2\", \"notif:d1a07c0c3b4a382101275b4a:qa-applying_expired-"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lease: an import with a live lease is \"still running\" and cannot be recovered yet",
+   "status": "PASS",
+   "detail": " state.\n\nImport still running \u00b7 2026-12-11 07:11:11 UTC \u00b7 id 8f3e3dd48448-4\nThe import holds a live lease, so nothing can be recovered yet. Refresh in about a minute.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lease: the server also refuses to roll back while the lease is live (409 import_in_progress)",
+   "status": "PASS",
+   "detail": "409 {\"error\": \"The import is still running; roll back after it ends.\", \"code\": \"import_in_progress\"}"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "lease: after the lease expires the import becomes recoverable",
+   "status": "PASS",
+   "detail": " \u00b7 2026-12-11 07:11:11 UTC \u00b7 id 8f3e3dd48448-4\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "conflict: reconcile reports the conflict honestly",
+   "status": "PASS",
+   "detail": " journal reconciled \u00b7 2026-12-11 07:11:13 UTC \u00b7 id e987d7f5cdde-6\nThe journal was settled from the stored records. Some records were never applied or conflict with newer data. You can undo what was applied.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "conflict: rollback leaves the other writer's change untouched and says so",
+   "status": "PASS",
+   "detail": "Rollback result: rolled back \u2014 0 restored, 1 removed, 0 not touched. Saved: the stored journal shows this status.\n\nRolled back \u00b7 2026-12-11 07:11:13 UTC \u00b7 id e987d7f5cdde-6\nThis import was undone from the journal. The journal is kept as evidence.\n1 written \u00b7 0 unchanged \u00b7 0 outcome unknown \u00b7 1 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "recovery",
+   "viewport": "390x844",
+   "check": "quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged",
+   "status": "PASS",
+   "detail": "ed state.\n\nInterrupted \u2014 outcome unknown \u00b7 2026-12-11 07:11:16 UTC \u00b7 id 1e94128f619f-6\nThe import was cut off. The journal cannot yet say which writes landed. Reconcile reads the stored records to find out.\n1 written \u00b7 0 unchanged \u00b7 1 outcome unknown \u00b7 0 conflict(s) \u00b7 2 never applied\nReview recovery"
+  },
+  {
+   "scenario": "security",
+   "viewport": "390x844",
+   "check": "unauthorized: every storage GET/POST is refused without a session (401)",
+   "status": "PASS",
+   "detail": "[401, 401, 401, 401, 401, 401, 401]"
+  },
+  {
+   "scenario": "security",
+   "viewport": "390x844",
+   "check": "no implicit consent: import without confirm:true is refused",
+   "status": "PASS",
+   "detail": "400 {'error': 'Import needs explicit confirmation.', 'code': 'confirmation_required'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "390x844",
+   "check": "input validation: malformed journal id rejected (400 invalid_journal_id)",
+   "status": "PASS",
+   "detail": "400 {'error': 'A valid journalId is required.', 'code': 'invalid_journal_id'}"
+  },
+  {
+   "scenario": "security",
+   "viewport": "390x844",
+   "check": "invalid credentials fail closed (503, no memory fallback, no secret in body)",
+   "status": "PASS",
+   "detail": "503 {\"error\": \"Your session could not be verified right now. Nothing was run and you are still signed in. Try again in a moment.\", \"code\": \"session_verification_una"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "390x844",
+   "check": "responsive: no horizontal overflow (page or panel) with recovery preview open",
+   "status": "PASS",
+   "detail": "{'doc': 0, 'panel': 0}"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "390x844",
+   "check": "touch targets: every visible control in the storage panel is >= 44 x 44 CSS px",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "390x844",
+   "check": "keyboard: Check now, Export metadata and the import file control are all reachable by Tab",
+   "status": "PASS",
+   "detail": "['Check now', 'Export metadata', 'Preview import', 'Refresh', 'Show all imports', 'Review recovery', 'Reconcile journal (does not ', 'Roll back import\u2026', 'Close preview', 'New server mission', 'Recover interrupted', 'Export JSON', 'Create your first mission', 'What should the agent do?']"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "390x844",
+   "check": "keyboard: every focused control shows a visible focus indicator",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "a11y",
+   "viewport": "390x844",
+   "check": "keyboard: pressing Space on the focused import control opens the file chooser",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "global",
+   "viewport": "all",
+   "check": "no credential/host leaked in any of 336 captured API/QA-control responses",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "global",
+   "viewport": "all",
+   "check": "no secret/host/token in the rendered DOM at any checkpoint",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "global",
+   "viewport": "all",
+   "check": "no credential in 69 console messages",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "scenario": "global",
+   "viewport": "all",
+   "check": "no unintended external requests (known pre-existing: ['https://fonts.googleapis.com'])",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "scenario": "global",
+   "viewport": "all",
+   "check": "no uncaught page errors",
+   "status": "PASS",
+   "detail": "[]"
+  }
+ ]
+}

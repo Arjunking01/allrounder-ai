@@ -1,0 +1,316 @@
+{
+  "suite": "storage-panel-smoke",
+  "label": "SUPPLEMENTARY — NOT full-stack production-build QA",
+  "browser": "(playwright chromium)",
+  "total": 51,
+  "pass": 51,
+  "fail": 0,
+  "results": [
+    {
+      "viewport": "1280x900",
+      "check": "interrupted import listed with real state",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "no horizontal overflow (list)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "touch targets >= 44px (recovery controls)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "preview region receives focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "preview states NOT atomic",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "no overflow (preview)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "reconcile reports persisted (re-read) and survives double click",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "reload shows reconciled journal from storage",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "dialog has accessible name and focus on safe default (cancel)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "dialog fits viewport",
+      "result": "PASS",
+      "detail": "{\"x\":410,\"y\":316.5,\"width\":460,\"height\":267}"
+    },
+    {
+      "viewport": "1280x900",
+      "check": "focus trapped in dialog",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "Escape closes dialog and returns focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "quota error shown once, honestly, no success claimed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "rollback succeeds after storage recovers and says Saved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "no overflow (final)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "no record values / secrets in DOM or API responses",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "1280x900",
+      "check": "no unexpected console errors/warnings (excluded: blocked Google Fonts fetch; injected 503)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "interrupted import listed with real state",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "no horizontal overflow (list)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "touch targets >= 44px (recovery controls)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "preview region receives focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "preview states NOT atomic",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "no overflow (preview)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "reconcile reports persisted (re-read) and survives double click",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "reload shows reconciled journal from storage",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "dialog has accessible name and focus on safe default (cancel)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "dialog fits viewport",
+      "result": "PASS",
+      "detail": "{\"x\":170,\"y\":506.5,\"width\":460,\"height\":267}"
+    },
+    {
+      "viewport": "800x1280",
+      "check": "focus trapped in dialog",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "Escape closes dialog and returns focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "quota error shown once, honestly, no success claimed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "rollback succeeds after storage recovers and says Saved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "no overflow (final)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "no record values / secrets in DOM or API responses",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "800x1280",
+      "check": "no unexpected console errors/warnings (excluded: blocked Google Fonts fetch; injected 503)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "interrupted import listed with real state",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "no horizontal overflow (list)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "touch targets >= 44px (recovery controls)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "preview region receives focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "preview states NOT atomic",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "no overflow (preview)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "reconcile reports persisted (re-read) and survives double click",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "reload shows reconciled journal from storage",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "dialog has accessible name and focus on safe default (cancel)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "dialog fits viewport",
+      "result": "PASS",
+      "detail": "{\"x\":16,\"y\":278,\"width\":358,\"height\":288}"
+    },
+    {
+      "viewport": "390x844",
+      "check": "focus trapped in dialog",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "Escape closes dialog and returns focus",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "quota error shown once, honestly, no success claimed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "rollback succeeds after storage recovers and says Saved",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "no overflow (final)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "no record values / secrets in DOM or API responses",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "check": "no unexpected console errors/warnings (excluded: blocked Google Fonts fetch; injected 503)",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

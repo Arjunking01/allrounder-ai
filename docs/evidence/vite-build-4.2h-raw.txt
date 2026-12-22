@@ -1,0 +1,21 @@
+
+> allrounder-ai@0.3.8 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 1602 modules transformed.
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /home/claude/work/src/lib/local-files.js is dynamically imported by /home/claude/work/src/lib/attachments.js but also statically imported by /home/claude/work/src/main.jsx, dynamic import will not move module into another chunk.
+
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:   0.35 kB
+dist/assets/index-B1AvyvLj.css   31.14 kB │ gzip:   6.91 kB
+dist/assets/index-S8NwW0BJ.js   732.03 kB │ gzip: 237.33 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.14s

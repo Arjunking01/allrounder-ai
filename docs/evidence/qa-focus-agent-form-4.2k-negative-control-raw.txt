@@ -1,0 +1,10 @@
+PASS [1280x900] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+FAIL [1280x900] input shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+FAIL [1280x900] textarea shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+PASS [800x1280] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+FAIL [800x1280] input shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+FAIL [800x1280] textarea shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+PASS [390x844] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+FAIL [390x844] input shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+FAIL [390x844] textarea shows a >=2px outline when keyboard-focused (:focus-visible) {"outlineStyle": "none", "outlineWidth": 3, "outlineColor": "rgb(243, 243, 245)", "matchesFocusVisible": true}
+NEGATIVE CONTROL: 6 check(s) failed as expected

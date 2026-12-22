@@ -1,0 +1,25 @@
+import React, { useState } from 'react';
+import { missionApi, storageBadge, summarizeExcluded } from './lib/mission-client.js';
+import ImportRecovery from './ImportRecovery.jsx';
+// Owner-only storage status + backup/restore. Never shows credentials or URLs. Import: preview first, then explicit confirm; overwrite needs its own approval; every import can be rolled back.
+export default function StoragePanel() {
+  const api = React.useMemo(() => missionApi(), []); const [open, setOpen] = useState(false); const [badge, setBadge] = useState(null); const [msg, setMsg] = useState(''); const [bundle, setBundle] = useState(null); const [preview, setPreview] = useState(null); const [overwrite, setOverwrite] = useState(false); const [journal, setJournal] = useState('');
+  const run = async fn => { try { setMsg(''); await fn(); } catch (e) { setMsg(`${e.message}${e.code ? ` (${e.code})` : ''}`); } };
+  const refresh = () => run(async () => { try { setBadge(storageBadge((await api.storageStatus()).storage)); } catch (e) { setBadge({ tone: 'bad', title: 'Storage status could not be checked', lines: ['The last check failed, so nothing is claimed about storage health right now. The previous result is no longer shown.'] }); throw e; } }); // never leave a stale "healthy" badge beside an error
+  const exportNow = () => run(async () => { const d = await api.storageExport(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); a.download = 'allrounder-metadata-export.json'; a.click(); setMsg(`Exported ${d.count} records (sha-256 ${d.sha256.slice(0, 12)}…).`); });
+  const pick = f => run(async () => { const b = JSON.parse(await f.text()); setBundle(b); const r = await api.storageAct({ action: 'storage_import_preview', bundle: b }); setPreview(r.preview); });
+  const apply = () => run(async () => { try { const r = await api.storageAct({ action: 'storage_import_apply', bundle, confirm: true, approveOverwrite: overwrite, previewToken: overwrite ? preview.previewToken : undefined }); setJournal(r.result.journalId); setMsg(`Imported: ${r.result.written.length} new, ${r.result.overwritten.length} overwritten, ${r.result.skipped.length} unchanged.`); } catch (e) { setMsg(e.status === 409 ? 'Import needs attention (the data changed since the preview, conflicts need overwrite approval, or it stopped part-way). Nothing was overwritten by a stale approval: preview the file again. Use Undo import if a journal id is shown.' : /^preview_(required|invalid|expired)$/.test(e.code || '') ? 'The preview approval is missing or expired. Choose the file again to preview it, then approve.' : e.message); } });
+  const undo = () => run(async () => { const r = await api.storageAct({ action: 'storage_import_rollback', journalId: journal, confirm: true }); setMsg(`Rollback: ${r.result.status} (${r.result.restored.length} restored, ${r.result.removed.length} removed, ${r.result.changedSince.length + r.result.unsupported.length} not touched).`); });
+  return (<section className="storage-panel" aria-label="Storage">
+    <div className="mission-actions"><button aria-expanded={open} onClick={() => { setOpen(!open); if (!open) refresh(); }}>🗄️ Storage</button></div>
+    {open && <div>
+      {badge && <div role="status" className={`storage-${badge.tone}`}><strong>{badge.title}</strong>{badge.lines.map((l, i) => <div key={i} className="muted">{l}</div>)}</div>}
+      <div className="mission-actions"><button onClick={refresh}>Check now</button><button onClick={exportNow}>Export metadata</button><label className="btn touch file-pick">Preview import<input className="visually-hidden" type="file" accept="application/json" onChange={e => { const f = e.target.files[0]; e.target.value = ''; if (f) pick(f); }} /></label></div>
+      {preview && <div role="status">{preview.ok ? `Preview: ${preview.wouldWrite} records to restore; ${preview.conflicts.length} would overwrite different existing data${preview.conflicts.length ? ` (${Object.entries(preview.conflictKinds || {}).map(([k, n]) => `${n} ${k}`).join(', ')})` : ''}.${preview.excluded?.length ? ` ${summarizeExcluded(preview.excluded)}` : ''}` : `Cannot import: ${preview.problems.join(', ')}`}
+        {preview.ok && <div>{preview.conflicts.length > 0 && <label><input type="checkbox" checked={overwrite} disabled={!preview.overwriteApprovalAvailable} onChange={e => setOverwrite(e.target.checked)} /> I approve overwriting {preview.conflicts.length} existing record(s) as listed in this preview</label>}{preview.conflicts.length > 0 && !preview.overwriteApprovalAvailable && <p role="alert">Overwrite approval is unavailable (the server could not issue a preview approval).</p>}<button disabled={preview.conflicts.length > 0 && !overwrite} onClick={apply}>Import now</button></div>}</div>}
+      {journal && <button onClick={undo}>Undo import</button>}
+      {msg && <p role="alert">{msg}</p>}
+      <ImportRecovery api={api} />
+    </div>}
+  </section>);
+}

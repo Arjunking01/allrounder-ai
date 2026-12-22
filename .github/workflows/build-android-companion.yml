@@ -1,0 +1,42 @@
+name: Build Android Companion APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "companion/android-companion/**"
+      - ".github/workflows/build-android-companion.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android SDK components
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Build and test
+        working-directory: companion/android-companion
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Prepare artifact
+        run: cp companion/android-companion/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/allrounder-companion-debug.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allrounder-companion-debug
+          path: ${{ runner.temp }}/allrounder-companion-debug.apk
+          if-no-files-found: error
+          retention-days: 14

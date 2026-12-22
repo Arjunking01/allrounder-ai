@@ -1,0 +1,122 @@
+PASS [1280x900] Mission Control opens, server missions shell renders 
+PASS [1280x900] create form replaces window.prompt 
+PASS [1280x900] mission created and listed 
+PASS [1280x900] workspace opens 
+PASS [1280x900] storage honesty banner shown 
+PASS [1280x900] non-ZIP rejected with clear error 
+PASS [1280x900] oversized ZIP rejected before upload 
+PASS [1280x900] upload button disabled with no valid file 
+PASS [1280x900] client SHA-256 shown and correct 
+PASS [1280x900] inspect + store succeeds (not executed) 
+PASS [1280x900] stored input listed with checksum prefix 
+PASS [1280x900] working copy created 
+PASS [1280x900] exclusions shown with safe reasons (.env, node_modules) 
+PASS [1280x900] editor read-only without an approved plan 
+PASS [1280x900] plan rejection keeps editing locked 
+PASS [1280x900] plan awaiting approval displays proposer and scope 
+PASS [1280x900] approved plan unlocks in-scope editor None
+PASS [1280x900] scoped edit saved 
+PASS [1280x900] out-of-scope file is read-only 
+PASS [1280x900] evidence says NOT independently reviewed + tests BLOCKED 
+PASS [1280x900] human review labelled not independent 
+PASS [1280x900] release packaged and verified (not deployed) 
+PASS [1280x900] release and manifest labelled correctly 
+PASS [1280x900] Release ZIP: download: filename project-release-2026-12-06.zip 
+PASS [1280x900] Release ZIP: bytes match displayed checksum 
+PASS [1280x900] ZIP is valid, excludes .env/node_modules, includes lockfile 
+PASS [1280x900] ZIP contains the edited content 
+PASS [1280x900] Manifest: download: filename project-release-2026-12-06.manifest.json 
+PASS [1280x900] Manifest: bytes match displayed checksum 
+PASS [1280x900] manifest JSON: evidence + BLOCKED tests + hash matches 
+PASS [1280x900] Ask CORE gives an honest outcome (plan created or explained state/error) Notice: CORE task task-5775b81b-fccc-48fa-aa59-1f484c101470 is "failed". No plan was created.
+PASS [1280x900] no horizontal overflow overflow=0
+PASS [1280x900] touch/click targets >= 40px in workspace []
+PASS [1280x900] every form control has an accessible name []
+PASS [1280x900] status/alert live regions present 
+PASS [1280x900] cleanup requires in-page confirmation dialog 
+PASS [1280x900] cancel keeps files 
+PASS [1280x900] confirmed cleanup deletes stored files 
+PASS [1280x900] keyboard focus lands on a visible element 
+PASS [1280x900] no unexpected console/page errors 
+PASS [800x1280 tablet] Mission Control opens, server missions shell renders 
+PASS [800x1280 tablet] create form replaces window.prompt 
+PASS [800x1280 tablet] mission created and listed 
+PASS [800x1280 tablet] workspace opens 
+PASS [800x1280 tablet] storage honesty banner shown 
+PASS [800x1280 tablet] non-ZIP rejected with clear error 
+PASS [800x1280 tablet] oversized ZIP rejected before upload 
+PASS [800x1280 tablet] upload button disabled with no valid file 
+PASS [800x1280 tablet] client SHA-256 shown and correct 
+PASS [800x1280 tablet] inspect + store succeeds (not executed) 
+PASS [800x1280 tablet] stored input listed with checksum prefix 
+PASS [800x1280 tablet] working copy created 
+PASS [800x1280 tablet] exclusions shown with safe reasons (.env, node_modules) 
+PASS [800x1280 tablet] editor read-only without an approved plan 
+PASS [800x1280 tablet] plan rejection keeps editing locked 
+PASS [800x1280 tablet] plan awaiting approval displays proposer and scope 
+PASS [800x1280 tablet] approved plan unlocks in-scope editor None
+PASS [800x1280 tablet] scoped edit saved 
+PASS [800x1280 tablet] out-of-scope file is read-only 
+PASS [800x1280 tablet] evidence says NOT independently reviewed + tests BLOCKED 
+PASS [800x1280 tablet] human review labelled not independent 
+PASS [800x1280 tablet] release packaged and verified (not deployed) 
+PASS [800x1280 tablet] release and manifest labelled correctly 
+PASS [800x1280 tablet] Release ZIP: download: filename project-release-2026-12-06.zip 
+PASS [800x1280 tablet] Release ZIP: bytes match displayed checksum 
+PASS [800x1280 tablet] ZIP is valid, excludes .env/node_modules, includes lockfile 
+PASS [800x1280 tablet] ZIP contains the edited content 
+PASS [800x1280 tablet] Manifest: download: filename project-release-2026-12-06.manifest.json 
+PASS [800x1280 tablet] Manifest: bytes match displayed checksum 
+PASS [800x1280 tablet] manifest JSON: evidence + BLOCKED tests + hash matches 
+PASS [800x1280 tablet] Ask CORE gives an honest outcome (plan created or explained state/error) Notice: CORE task task-b2cf4f59-fd1b-403f-a19e-09446cea2b9a is "failed". No plan was created.
+PASS [800x1280 tablet] no horizontal overflow overflow=0
+PASS [800x1280 tablet] touch/click targets >= 40px in workspace []
+PASS [800x1280 tablet] every form control has an accessible name []
+PASS [800x1280 tablet] status/alert live regions present 
+PASS [800x1280 tablet] cleanup requires in-page confirmation dialog 
+PASS [800x1280 tablet] cancel keeps files 
+PASS [800x1280 tablet] confirmed cleanup deletes stored files 
+PASS [800x1280 tablet] keyboard focus lands on a visible element 
+PASS [800x1280 tablet] no unexpected console/page errors 
+PASS [390x844 phone] Mission Control opens, server missions shell renders 
+PASS [390x844 phone] create form replaces window.prompt 
+PASS [390x844 phone] mission created and listed 
+PASS [390x844 phone] workspace opens 
+PASS [390x844 phone] storage honesty banner shown 
+PASS [390x844 phone] non-ZIP rejected with clear error 
+PASS [390x844 phone] oversized ZIP rejected before upload 
+PASS [390x844 phone] upload button disabled with no valid file 
+PASS [390x844 phone] client SHA-256 shown and correct 
+PASS [390x844 phone] inspect + store succeeds (not executed) 
+PASS [390x844 phone] stored input listed with checksum prefix 
+PASS [390x844 phone] working copy created 
+PASS [390x844 phone] exclusions shown with safe reasons (.env, node_modules) 
+PASS [390x844 phone] editor read-only without an approved plan 
+PASS [390x844 phone] plan rejection keeps editing locked 
+PASS [390x844 phone] plan awaiting approval displays proposer and scope 
+PASS [390x844 phone] approved plan unlocks in-scope editor None
+PASS [390x844 phone] scoped edit saved 
+PASS [390x844 phone] out-of-scope file is read-only 
+PASS [390x844 phone] evidence says NOT independently reviewed + tests BLOCKED 
+PASS [390x844 phone] human review labelled not independent 
+PASS [390x844 phone] release packaged and verified (not deployed) 
+PASS [390x844 phone] release and manifest labelled correctly 
+PASS [390x844 phone] Release ZIP: download: filename project-release-2026-12-06.zip 
+PASS [390x844 phone] Release ZIP: bytes match displayed checksum 
+PASS [390x844 phone] ZIP is valid, excludes .env/node_modules, includes lockfile 
+PASS [390x844 phone] ZIP contains the edited content 
+PASS [390x844 phone] Manifest: download: filename project-release-2026-12-06.manifest.json 
+PASS [390x844 phone] Manifest: bytes match displayed checksum 
+PASS [390x844 phone] manifest JSON: evidence + BLOCKED tests + hash matches 
+PASS [390x844 phone] Ask CORE gives an honest outcome (plan created or explained state/error) Notice: CORE task task-33cc0620-4a7b-4bac-a12b-b9d077fe28ef is "failed". No plan was created.
+PASS [390x844 phone] no horizontal overflow overflow=0
+PASS [390x844 phone] touch/click targets >= 40px in workspace []
+PASS [390x844 phone] every form control has an accessible name []
+PASS [390x844 phone] status/alert live regions present 
+PASS [390x844 phone] cleanup requires in-page confirmation dialog 
+PASS [390x844 phone] cancel keeps files 
+PASS [390x844 phone] confirmed cleanup deletes stored files 
+PASS [390x844 phone] keyboard focus lands on a visible element 
+PASS [390x844 phone] no unexpected console/page errors 
+
+120/120 checks passed

@@ -1,0 +1,10 @@
+PASS [1280x900] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+PASS [1280x900] input shows a >=2px outline when keyboard-focused (:focus-visible) 
+PASS [1280x900] textarea shows a >=2px outline when keyboard-focused (:focus-visible) 
+PASS [800x1280] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+PASS [800x1280] input shows a >=2px outline when keyboard-focused (:focus-visible) 
+PASS [800x1280] textarea shows a >=2px outline when keyboard-focused (:focus-visible) 
+PASS [390x844] keyboard Tab reaches at least the goal input and the data textarea of the agent form 
+PASS [390x844] input shows a >=2px outline when keyboard-focused (:focus-visible) 
+PASS [390x844] textarea shows a >=2px outline when keyboard-focused (:focus-visible) 
+9/9 agent-form focus checks passed

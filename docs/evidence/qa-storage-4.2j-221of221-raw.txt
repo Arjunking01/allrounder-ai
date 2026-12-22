@@ -1,0 +1,225 @@
+PASS [status|1280x900] healthy: adapter, durability and sharing wording is truthful 
+PASS [status|1280x900] healthy: does not claim live verification or leak URL/credentials 
+PASS [status|1280x900] quota: shown as quota exhaustion (provider-reported), not as healthy 
+PASS [status|1280x900] rate limit: plain 429 is NOT reported as quota exhaustion 
+PASS [status|1280x900] auth failure: reported as failed, no token/host leaked 
+PASS [status|1280x900] unavailable (503): not reported as healthy 
+PASS [status|1280x900] recovery: healthy again after the fault clears 
+PASS [status|1280x900] total outage: an error is shown (fail closed, no fallback to memory) 
+PASS [status|1280x900] total outage: stale "verified reachable" badge is NOT left on screen 
+PASS [status|1280x900] total outage: recovers after the store returns 
+PASS [local|1280x900] local mode: honest wording (not durable, this process only, not shared) 
+PASS [export|1280x900] export: download delivered with the documented filename 
+PASS [export|1280x900] export: complete, not truncated, count matches records and server state (600+ records = multi-page) 
+PASS [export|1280x900] export: checksum recomputed independently (Python) equals the bundle checksum 
+PASS [export|1280x900] export: owner isolation (no other-owner record) and no secrets 
+PASS [export|1280x900] export: UI reports the true count and checksum prefix 
+PASS [export|1280x900] export failure: alert shown, no file downloaded, no "Exported" success text 
+PASS [import|1280x900] import: non-JSON file rejected with an alert, no preview 
+PASS [import|1280x900] import: wrong schema -> "Cannot import: unknown_schema" 
+PASS [import|1280x900] import: tampered checksum rejected 
+PASS [import|1280x900] import: another owner's bundle rejected (owner_mismatch) and nothing written 
+PASS [import|1280x900] import: tampered bundle wrote nothing (no record from the tampered bundle exists) 
+PASS [import|1280x900] import (server boundary): tampered bundle POSTed straight to the confirm endpoint is rejected 400 checksum_mismatch; nothing written 
+PASS [import|1280x900] import (authorization boundary): another owner's bundle POSTed straight to the confirm endpoint is rejected 400 owner_mismatch; nothing written 
+PASS [import|1280x900] import: rejected imports left no journal behind that could later be rolled back or reconciled 
+PASS [import|1280x900] import: valid preview states the exact record count and zero overwrites; nothing written yet 
+PASS [import|1280x900] import: confirmation result reports 3 new 
+PASS [import|1280x900] import: persisted state matches the UI (3 records written, journal complete) 
+PASS [import|1280x900] import: duplicate import is idempotent (0 new, 3 unchanged) 
+PASS [import|1280x900] import: conflict is detected in the preview; Import is disabled until overwrite is approved 
+PASS [import|1280x900] import: conflicting record is unchanged before approval 
+PASS [import|1280x900] import: approved overwrite applied and reported (1 overwritten) 
+PASS [import|1280x900] import persistence failure: no success claim, alert shown, nothing half-written 
+PASS [import|1280x900] ownership: a second session is a distinct owner with an empty view of the first owner's records 
+PASS [recovery|1280x900] listing: an interrupted import (cut off) is listed with truthful counts 
+PASS [recovery|1280x900] listing: only this owner's journals are shown (other owner's interrupted import is invisible) 
+PASS [recovery|1280x900] preview: recovery preview region appears and describes a non-atomic, read-only snapshot 
+PASS [recovery|1280x900] preview: is read-only (journal and data unchanged on the server) 
+PASS [recovery|1280x900] isolation: another owner's journal id cannot be previewed (journal_not_found) 
+PASS [recovery|1280x900] duplicate action: double activation sends ONE reconcile request 
+PASS [recovery|1280x900] duplicate action: the SERVER also observed exactly ONE reconcile attempt (one logical operation, no duplicate side effects) 
+PASS [recovery|1280x900] reconcile: outcome says saved and the stored journal agrees (interrupted, op settled) 
+PASS [recovery|1280x900] reload: recovery list is rebuilt from stored state (reconciled import still shown) 
+PASS [recovery|1280x900] dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice 
+PASS [recovery|1280x900] dialog: fully inside the viewport (not clipped) or scrollable 
+PASS [recovery|1280x900] dialog: touch targets >= 44px 
+PASS [recovery|1280x900] dialog: Tab is trapped inside the dialog 
+PASS [recovery|1280x900] dialog: Escape closes it and nothing was rolled back 
+PASS [recovery|1280x900] dialog: focus returns to the control that opened it 
+PASS [recovery|1280x900] lost response: UI says nothing is claimed as recovered and tells the user to Refresh 
+PASS [recovery|1280x900] lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed 
+PASS [recovery|1280x900] lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently 
+PASS [recovery|1280x900] lost response: the server DID complete the rollback (state reconstructed from storage) 
+PASS [recovery|1280x900] lost response: after Refresh the list shows "Rolled back" 
+PASS [recovery|1280x900] idempotent: repeating the rollback reports alreadyRolledBack and changes nothing 
+PASS [recovery|1280x900] lease: an import with a live lease is "still running" and cannot be recovered yet 
+PASS [recovery|1280x900] lease: the server also refuses to roll back while the lease is live (409 import_in_progress) 
+PASS [recovery|1280x900] lease: after the lease expires the import becomes recoverable 
+PASS [recovery|1280x900] conflict: reconcile reports the conflict honestly 
+PASS [recovery|1280x900] conflict: rollback leaves the other writer's change untouched and says so 
+PASS [recovery|1280x900] conflict: stored journal keeps the conflict op and ends in the documented state (rolled_back; tests/phase-42j-conflict-rollback-status.test.js) 
+PASS [recovery|1280x900] conflict: the journal API still reports needsAttention=true, so the conflict is never shown as a clean rollback 
+PASS [recovery|1280x900] quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged 
+PASS [security|1280x900] unauthorized: every storage GET/POST is refused without a session (401) 
+PASS [security|1280x900] no implicit consent: import without confirm:true is refused 
+PASS [security|1280x900] input validation: malformed journal id rejected (400 invalid_journal_id) 
+PASS [security|1280x900] invalid credentials fail closed (503, no memory fallback, no secret in body) 
+PASS [a11y|1280x900] responsive: no horizontal overflow (page or panel) with recovery preview open 
+PASS [a11y|1280x900] touch targets: every visible control in the storage panel is >= 44 x 44 CSS px 
+PASS [a11y|1280x900] keyboard: Check now, Export metadata and the import file control are all reachable by Tab 
+PASS [a11y|1280x900] keyboard: every focused control shows a visible focus indicator 
+PASS [a11y|1280x900] keyboard: pressing Space on the focused import control opens the file chooser 
+PASS [status|800x1280] healthy: adapter, durability and sharing wording is truthful 
+PASS [status|800x1280] healthy: does not claim live verification or leak URL/credentials 
+PASS [status|800x1280] quota: shown as quota exhaustion (provider-reported), not as healthy 
+PASS [status|800x1280] rate limit: plain 429 is NOT reported as quota exhaustion 
+PASS [status|800x1280] auth failure: reported as failed, no token/host leaked 
+PASS [status|800x1280] unavailable (503): not reported as healthy 
+PASS [status|800x1280] recovery: healthy again after the fault clears 
+PASS [status|800x1280] total outage: an error is shown (fail closed, no fallback to memory) 
+PASS [status|800x1280] total outage: stale "verified reachable" badge is NOT left on screen 
+PASS [status|800x1280] total outage: recovers after the store returns 
+PASS [local|800x1280] local mode: honest wording (not durable, this process only, not shared) 
+PASS [export|800x1280] export: download delivered with the documented filename 
+PASS [export|800x1280] export: complete, not truncated, count matches records and server state (600+ records = multi-page) 
+PASS [export|800x1280] export: checksum recomputed independently (Python) equals the bundle checksum 
+PASS [export|800x1280] export: owner isolation (no other-owner record) and no secrets 
+PASS [export|800x1280] export: UI reports the true count and checksum prefix 
+PASS [export|800x1280] export failure: alert shown, no file downloaded, no "Exported" success text 
+PASS [import|800x1280] import: non-JSON file rejected with an alert, no preview 
+PASS [import|800x1280] import: wrong schema -> "Cannot import: unknown_schema" 
+PASS [import|800x1280] import: tampered checksum rejected 
+PASS [import|800x1280] import: another owner's bundle rejected (owner_mismatch) and nothing written 
+PASS [import|800x1280] import: tampered bundle wrote nothing (no record from the tampered bundle exists) 
+PASS [import|800x1280] import (server boundary): tampered bundle POSTed straight to the confirm endpoint is rejected 400 checksum_mismatch; nothing written 
+PASS [import|800x1280] import (authorization boundary): another owner's bundle POSTed straight to the confirm endpoint is rejected 400 owner_mismatch; nothing written 
+PASS [import|800x1280] import: rejected imports left no journal behind that could later be rolled back or reconciled 
+PASS [import|800x1280] import: valid preview states the exact record count and zero overwrites; nothing written yet 
+PASS [import|800x1280] import: confirmation result reports 3 new 
+PASS [import|800x1280] import: persisted state matches the UI (3 records written, journal complete) 
+PASS [import|800x1280] import: duplicate import is idempotent (0 new, 3 unchanged) 
+PASS [import|800x1280] import: conflict is detected in the preview; Import is disabled until overwrite is approved 
+PASS [import|800x1280] import: conflicting record is unchanged before approval 
+PASS [import|800x1280] import: approved overwrite applied and reported (1 overwritten) 
+PASS [import|800x1280] import persistence failure: no success claim, alert shown, nothing half-written 
+PASS [import|800x1280] ownership: a second session is a distinct owner with an empty view of the first owner's records 
+PASS [recovery|800x1280] listing: an interrupted import (cut off) is listed with truthful counts 
+PASS [recovery|800x1280] listing: only this owner's journals are shown (other owner's interrupted import is invisible) 
+PASS [recovery|800x1280] preview: recovery preview region appears and describes a non-atomic, read-only snapshot 
+PASS [recovery|800x1280] preview: is read-only (journal and data unchanged on the server) 
+PASS [recovery|800x1280] isolation: another owner's journal id cannot be previewed (journal_not_found) 
+PASS [recovery|800x1280] duplicate action: double activation sends ONE reconcile request 
+PASS [recovery|800x1280] duplicate action: the SERVER also observed exactly ONE reconcile attempt (one logical operation, no duplicate side effects) 
+PASS [recovery|800x1280] reconcile: outcome says saved and the stored journal agrees (interrupted, op settled) 
+PASS [recovery|800x1280] reload: recovery list is rebuilt from stored state (reconciled import still shown) 
+PASS [recovery|800x1280] dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice 
+PASS [recovery|800x1280] dialog: fully inside the viewport (not clipped) or scrollable 
+PASS [recovery|800x1280] dialog: touch targets >= 44px 
+PASS [recovery|800x1280] dialog: Tab is trapped inside the dialog 
+PASS [recovery|800x1280] dialog: Escape closes it and nothing was rolled back 
+PASS [recovery|800x1280] dialog: focus returns to the control that opened it 
+PASS [recovery|800x1280] lost response: UI says nothing is claimed as recovered and tells the user to Refresh 
+PASS [recovery|800x1280] lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed 
+PASS [recovery|800x1280] lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently 
+PASS [recovery|800x1280] lost response: the server DID complete the rollback (state reconstructed from storage) 
+PASS [recovery|800x1280] lost response: after Refresh the list shows "Rolled back" 
+PASS [recovery|800x1280] idempotent: repeating the rollback reports alreadyRolledBack and changes nothing 
+PASS [recovery|800x1280] lease: an import with a live lease is "still running" and cannot be recovered yet 
+PASS [recovery|800x1280] lease: the server also refuses to roll back while the lease is live (409 import_in_progress) 
+PASS [recovery|800x1280] lease: after the lease expires the import becomes recoverable 
+PASS [recovery|800x1280] conflict: reconcile reports the conflict honestly 
+PASS [recovery|800x1280] conflict: rollback leaves the other writer's change untouched and says so 
+PASS [recovery|800x1280] conflict: stored journal keeps the conflict op and ends in the documented state (rolled_back; tests/phase-42j-conflict-rollback-status.test.js) 
+PASS [recovery|800x1280] conflict: the journal API still reports needsAttention=true, so the conflict is never shown as a clean rollback 
+PASS [recovery|800x1280] quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged 
+PASS [security|800x1280] unauthorized: every storage GET/POST is refused without a session (401) 
+PASS [security|800x1280] no implicit consent: import without confirm:true is refused 
+PASS [security|800x1280] input validation: malformed journal id rejected (400 invalid_journal_id) 
+PASS [security|800x1280] invalid credentials fail closed (503, no memory fallback, no secret in body) 
+PASS [a11y|800x1280] responsive: no horizontal overflow (page or panel) with recovery preview open 
+PASS [a11y|800x1280] touch targets: every visible control in the storage panel is >= 44 x 44 CSS px 
+PASS [a11y|800x1280] keyboard: Check now, Export metadata and the import file control are all reachable by Tab 
+PASS [a11y|800x1280] keyboard: every focused control shows a visible focus indicator 
+PASS [a11y|800x1280] keyboard: pressing Space on the focused import control opens the file chooser 
+PASS [status|390x844] healthy: adapter, durability and sharing wording is truthful 
+PASS [status|390x844] healthy: does not claim live verification or leak URL/credentials 
+PASS [status|390x844] quota: shown as quota exhaustion (provider-reported), not as healthy 
+PASS [status|390x844] rate limit: plain 429 is NOT reported as quota exhaustion 
+PASS [status|390x844] auth failure: reported as failed, no token/host leaked 
+PASS [status|390x844] unavailable (503): not reported as healthy 
+PASS [status|390x844] recovery: healthy again after the fault clears 
+PASS [status|390x844] total outage: an error is shown (fail closed, no fallback to memory) 
+PASS [status|390x844] total outage: stale "verified reachable" badge is NOT left on screen 
+PASS [status|390x844] total outage: recovers after the store returns 
+PASS [local|390x844] local mode: honest wording (not durable, this process only, not shared) 
+PASS [export|390x844] export: download delivered with the documented filename 
+PASS [export|390x844] export: complete, not truncated, count matches records and server state (600+ records = multi-page) 
+PASS [export|390x844] export: checksum recomputed independently (Python) equals the bundle checksum 
+PASS [export|390x844] export: owner isolation (no other-owner record) and no secrets 
+PASS [export|390x844] export: UI reports the true count and checksum prefix 
+PASS [export|390x844] export failure: alert shown, no file downloaded, no "Exported" success text 
+PASS [import|390x844] import: non-JSON file rejected with an alert, no preview 
+PASS [import|390x844] import: wrong schema -> "Cannot import: unknown_schema" 
+PASS [import|390x844] import: tampered checksum rejected 
+PASS [import|390x844] import: another owner's bundle rejected (owner_mismatch) and nothing written 
+PASS [import|390x844] import: tampered bundle wrote nothing (no record from the tampered bundle exists) 
+PASS [import|390x844] import (server boundary): tampered bundle POSTed straight to the confirm endpoint is rejected 400 checksum_mismatch; nothing written 
+PASS [import|390x844] import (authorization boundary): another owner's bundle POSTed straight to the confirm endpoint is rejected 400 owner_mismatch; nothing written 
+PASS [import|390x844] import: rejected imports left no journal behind that could later be rolled back or reconciled 
+PASS [import|390x844] import: valid preview states the exact record count and zero overwrites; nothing written yet 
+PASS [import|390x844] import: confirmation result reports 3 new 
+PASS [import|390x844] import: persisted state matches the UI (3 records written, journal complete) 
+PASS [import|390x844] import: duplicate import is idempotent (0 new, 3 unchanged) 
+PASS [import|390x844] import: conflict is detected in the preview; Import is disabled until overwrite is approved 
+PASS [import|390x844] import: conflicting record is unchanged before approval 
+PASS [import|390x844] import: approved overwrite applied and reported (1 overwritten) 
+PASS [import|390x844] import persistence failure: no success claim, alert shown, nothing half-written 
+PASS [import|390x844] ownership: a second session is a distinct owner with an empty view of the first owner's records 
+PASS [recovery|390x844] listing: an interrupted import (cut off) is listed with truthful counts 
+PASS [recovery|390x844] listing: only this owner's journals are shown (other owner's interrupted import is invisible) 
+PASS [recovery|390x844] preview: recovery preview region appears and describes a non-atomic, read-only snapshot 
+PASS [recovery|390x844] preview: is read-only (journal and data unchanged on the server) 
+PASS [recovery|390x844] isolation: another owner's journal id cannot be previewed (journal_not_found) 
+PASS [recovery|390x844] duplicate action: double activation sends ONE reconcile request 
+PASS [recovery|390x844] duplicate action: the SERVER also observed exactly ONE reconcile attempt (one logical operation, no duplicate side effects) 
+PASS [recovery|390x844] reconcile: outcome says saved and the stored journal agrees (interrupted, op settled) 
+PASS [recovery|390x844] reload: recovery list is rebuilt from stored state (reconciled import still shown) 
+PASS [recovery|390x844] dialog: opens as alertdialog (aria-modal), default focus is the SAFE choice 
+PASS [recovery|390x844] dialog: fully inside the viewport (not clipped) or scrollable 
+PASS [recovery|390x844] dialog: touch targets >= 44px 
+PASS [recovery|390x844] dialog: Tab is trapped inside the dialog 
+PASS [recovery|390x844] dialog: Escape closes it and nothing was rolled back 
+PASS [recovery|390x844] dialog: focus returns to the control that opened it 
+PASS [recovery|390x844] lost response: UI says nothing is claimed as recovered and tells the user to Refresh 
+PASS [recovery|390x844] lost response: the APP sent exactly ONE request (no application-level retry loop); the browser reported it failed 
+PASS [recovery|390x844] lost response: server-observed attempts are Chromium transport replays only (bounded <= 3, observed 3 = original + 2 replays), every one answered idempotently 
+PASS [recovery|390x844] lost response: the server DID complete the rollback (state reconstructed from storage) 
+PASS [recovery|390x844] lost response: after Refresh the list shows "Rolled back" 
+PASS [recovery|390x844] idempotent: repeating the rollback reports alreadyRolledBack and changes nothing 
+PASS [recovery|390x844] lease: an import with a live lease is "still running" and cannot be recovered yet 
+PASS [recovery|390x844] lease: the server also refuses to roll back while the lease is live (409 import_in_progress) 
+PASS [recovery|390x844] lease: after the lease expires the import becomes recoverable 
+PASS [recovery|390x844] conflict: reconcile reports the conflict honestly 
+PASS [recovery|390x844] conflict: rollback leaves the other writer's change untouched and says so 
+PASS [recovery|390x844] conflict: stored journal keeps the conflict op and ends in the documented state (rolled_back; tests/phase-42j-conflict-rollback-status.test.js) 
+PASS [recovery|390x844] conflict: the journal API still reports needsAttention=true, so the conflict is never shown as a clean rollback 
+PASS [recovery|390x844] quota during recovery: free-plan-limit message, no recovery claimed, stored journal unchanged 
+PASS [security|390x844] unauthorized: every storage GET/POST is refused without a session (401) 
+PASS [security|390x844] no implicit consent: import without confirm:true is refused 
+PASS [security|390x844] input validation: malformed journal id rejected (400 invalid_journal_id) 
+PASS [security|390x844] invalid credentials fail closed (503, no memory fallback, no secret in body) 
+PASS [a11y|390x844] responsive: no horizontal overflow (page or panel) with recovery preview open 
+PASS [a11y|390x844] touch targets: every visible control in the storage panel is >= 44 x 44 CSS px 
+PASS [a11y|390x844] keyboard: Check now, Export metadata and the import file control are all reachable by Tab 
+PASS [a11y|390x844] keyboard: every focused control shows a visible focus indicator 
+PASS [a11y|390x844] keyboard: pressing Space on the focused import control opens the file chooser 
+PASS [global|all] no credential/host leaked in any of 334 captured API/QA-control responses 
+PASS [global|all] no secret/host/token in the rendered DOM at any checkpoint 
+PASS [global|all] no credential in 69 console messages 
+PASS [global|all] no unintended external requests (known pre-existing: ['https://fonts.googleapis.com']) 
+PASS [global|all] no uncaught page errors 
+/home/claude/work/src42i/qa/real/qa-storage.py:276: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = {'harness': 'qa/real/qa-storage.py', 'mode': 'REAL production bundle + REAL api handlers + REAL TursoAdapter over MOCKED Hrana/SQLite emulator (NOT live Turso)', 'browser': f'Chromium {ver}', 'playwright': 'python', 'viewports': [v[0] for v in vps], 'finishedAt': datetime.datetime.utcnow().isoformat() + 'Z', 'seconds': round(time.time() - t0), 'passed': passed, 'failed': len(fails), 'total': len(RESULTS), 'externalRequests': sorted(EXTERNAL), 'results': RESULTS}
+
+221/221 storage full-stack checks passed (Chromium 158.0.8127.107; emulated Turso, NOT live)

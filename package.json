@@ -1,0 +1,33 @@
+{
+  "name": "allrounder-ai",
+  "private": true,
+  "version": "0.3.8",
+  "type": "module",
+  "description": "Private personal AI workspace: CORE orchestration with single-use approvals and a bounded read-only workspace tool.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "qa:real": "node qa/real/qa.mjs",
+    "qa:real:extended": "node qa/real/qa-extended.mjs",
+    "qa:real:runpanel": "node qa/real/qa-runpanel.mjs",
+    "qa:fullstack": "python3 qa/real/qa-fullstack.py",
+    "qa:storage-smoke": "NODE_PATH=${NODE_PATH:-node_modules} node qa/storage-smoke/run.mjs",
+    "qa:storage": "python3 qa/real/qa-storage.py",
+    "live:turso": "node qa/live/turso-live-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.6.0",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}
