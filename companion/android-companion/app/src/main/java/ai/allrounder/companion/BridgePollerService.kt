@@ -119,13 +119,21 @@ class BridgePollerService : Service() {
     private suspend fun execute(action: String, args: JSONObject): TaskReceipt {
         return when (action) {
             "termux.open_url" -> {
-                val url = args.optString("url")
-                require(NetworkPolicy.sameServerOrigin(url, store.allrounderUrl())) { "External URLs are blocked by local policy" }
-                val intent = Intent(this, MainActivity::class.java)
-                    .putExtra(MainActivity.EXTRA_CONFIGURED_URL, url)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-                TaskReceipt(true, "Opened configured ALLROUNDER URL.", 0, "")
+                val url = args.optString("url").trim()
+                val parsed = try { java.net.URI(url) } catch (_: Exception) { null }
+                require(parsed != null && parsed.scheme in setOf("https", "http") && parsed.userInfo == null && !parsed.host.isNullOrBlank()) { "Invalid http(s) URL" }
+                if (NetworkPolicy.sameServerOrigin(url, store.allrounderUrl())) {
+                    val intent = Intent(this, MainActivity::class.java)
+                        .putExtra(MainActivity.EXTRA_CONFIGURED_URL, url)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    TaskReceipt(true, "Opened configured ALLROUNDER URL.", 0, "")
+                } else {
+                    val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                    TaskReceipt(true, "Opened in tablet browser: $url", 0, "")
+                }
             }
             "termux.clipboard_set" -> {
                 val text = args.optString("text")
