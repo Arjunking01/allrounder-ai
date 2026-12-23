@@ -2,6 +2,7 @@ package ai.allrounder.companion.shell
 
 import android.app.ActivityOptions
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
@@ -9,6 +10,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.Process
 import android.view.Surface
 import androidx.annotation.Keep
 import java.util.concurrent.TimeUnit
@@ -17,10 +19,35 @@ import java.util.concurrent.TimeUnit
 class ShellUserService @Keep constructor(private val context: Context) : IAllrounderShell.Stub() {
     private val displays = mutableMapOf<Int, VirtualDisplay>()
 
+    private fun shellContext(): Context {
+        if (Process.myUid() != 2000) return context
+        val base = try {
+            context.createPackageContext("com.android.shell", 0)
+        } catch (_: Throwable) {
+            context
+        }
+        return object : ContextWrapper(base) {
+            override fun getPackageName(): String = "com.android.shell"
+            override fun getOpPackageName(): String = "com.android.shell"
+        }
+    }
+
+    private fun shellDisplayManager(): DisplayManager {
+        val sc = shellContext()
+        try {
+            val ctor = DisplayManager::class.java.getDeclaredConstructor(Context::class.java)
+            ctor.isAccessible = true
+            return ctor.newInstance(sc)
+        } catch (_: Throwable) {
+        }
+        return sc.getSystemService(DisplayManager::class.java)
+            ?: context.getSystemService(DisplayManager::class.java)
+            ?: error("DisplayManager unavailable")
+    }
+
     override fun createDisplay(surface: Surface, width: Int, height: Int, densityDpi: Int): Bundle {
         require(width in 320..2560 && height in 480..4096 && densityDpi in 72..1000)
-        val manager = context.getSystemService(DisplayManager::class.java)
-            ?: error("DisplayManager unavailable")
+        val manager = shellDisplayManager()
         val handler = try { Looper.getMainLooper()?.let { Handler(it) } } catch (_: Exception) { null }
         val attempts = listOf(
             (DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY or DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION or TRUSTED_FLAG or OWN_FOCUS_FLAG) to false,
@@ -58,7 +85,7 @@ class ShellUserService @Keep constructor(private val context: Context) : IAllrou
         val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return false
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val options = ActivityOptions.makeBasic().setLaunchDisplayId(displayId).toBundle()
-        context.startActivity(intent, options)
+        shellContext().startActivity(intent, options)
         return true
     }
 
@@ -77,7 +104,7 @@ class ShellUserService @Keep constructor(private val context: Context) : IAllrou
         shellInput(listOf("input", "-d", displayId.toString(), "keyevent", "4"))
 
     override fun keepAlive(displayId: Int): Boolean = try {
-        val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+        val power = shellContext().getSystemService(Context.POWER_SERVICE) as PowerManager
         val method = PowerManager::class.java.getDeclaredMethod(
             "userActivity", Long::class.javaPrimitiveType, Int::class.javaPrimitiveType,
             Int::class.javaPrimitiveType, Int::class.javaPrimitiveType
