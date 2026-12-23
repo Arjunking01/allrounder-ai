@@ -117,9 +117,8 @@ class DownloadsHandoffActivity : AppCompatActivity() {
 
     private fun saveDownloadsFolder(uri: Uri) {
         val documentId = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull().orEmpty()
-        val folderName = documentId.substringAfterLast(':').substringAfterLast('/').lowercase()
-        if (folderName !in setOf("download", "downloads")) {
-            Toast.makeText(this, "Select the Downloads folder to continue.", Toast.LENGTH_LONG).show()
+        if (documentId.isBlank()) {
+            Toast.makeText(this, "Select a valid folder to continue.", Toast.LENGTH_LONG).show()
             return
         }
         try {
