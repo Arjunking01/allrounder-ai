@@ -11,6 +11,10 @@ function getMikaTaskId(job) {
   try { return JSON.parse(job.result?.output || '').task_id || ''; } catch { return ''; }
 }
 
+function getBackgroundTaskLog(job) {
+  try { return JSON.stringify(JSON.parse(job.result?.output || ''), null, 2); } catch { return ''; }
+}
+
 export default function DeviceBridgePanel({ api }) {
   const br = React.useMemo(() => bridgeApi(api), [api]);
   const [jobs, setJobs] = useState([]);
@@ -46,11 +50,11 @@ export default function DeviceBridgePanel({ api }) {
         : action === 'termux.notify' ? { title, content }
         : (action === 'termux.clipboard_set' || action === 'termux.toast') ? { text: clipText }
         : action === 'termux.mika_task' ? { goal: mikaGoal, wait: waitForMikaResult, timeoutSec: mikaTimeoutSec }
-          : action === 'android.bg_task' ? { goal: androidGoal, packageName: androidPackage }
+        : action === 'android.bg_task' ? { goal: androidGoal, packageName: androidPackage }
         : { preset };
-        const needsLevel3 = ['termux.run_approved_test', 'termux.mika_task', 'android.bg_task'].includes(action);
+      const needsLevel3 = ['termux.run_approved_test', 'termux.mika_task', 'android.bg_task'].includes(action);
       const d = await br.enqueue(action, args, needsLevel3 ? confirmL3 : false);
-      setMsg(`Queued ${d.job.action} (${d.job.id}). Waiting for Termux bridge runner.`);
+      setMsg(`Queued ${d.job.action} (${d.job.id}). Waiting for a device bridge runner.`);
       setConfirmL3(false);
       await load();
     } catch (err) {
@@ -82,7 +86,7 @@ export default function DeviceBridgePanel({ api }) {
     setBusy(true); setMsg('');
     try {
       const d = await br.enqueue('termux.mika_doctor', {});
-      setMsg(`Queued Mika status check (${d.job.id}). Waiting for Termux bridge runner.`);
+      setMsg(`Queued Mika status check (${d.job.id}). Waiting for a Termux bridge runner.`);
       await load();
     } catch (err) { setMsg(`Error: ${err.message}${err.code ? ` (${err.code})` : ''}`); } finally { setBusy(false); }
   }
@@ -106,15 +110,15 @@ export default function DeviceBridgePanel({ api }) {
       <summary>Android Device Bridge ({jobs.length} job{jobs.length === 1 ? '' : 's'})</summary>
       <p className="muted">Queue narrowly allowlisted actions for the Android companion or Termux runner. Arbitrary shell commands are blocked.</p>
       <form className="ws-form" onSubmit={submit}>
-        <label>Tablet action
+        <label>Device action
           <select value={action} onChange={e => { setAction(e.target.value); setConfirmL3(false); }}>
-            <option value="termux.open_url">Open URL in tablet browser</option>
-            <option value="termux.notify">Send Android notification</option>
-            <option value="termux.toast">Show brief Android toast</option>
-            <option value="termux.clipboard_set">Copy text to tablet clipboard</option>
+            <option value="termux.open_url">Open URL</option>
+            <option value="termux.toast">Toast</option>
+            <option value="termux.notify">Notification</option>
+            <option value="termux.clipboard_set">Clipboard</option>
             <option value="termux.mika_task">Start a Mika task on this phone (Level 3)</option>
             <option value="termux.run_approved_test">Run approved diagnostic preset (Level 3)</option>
-            <option value="android.bg_task">Run bounded background app task (Level 3)</option>
+            <option value="android.bg_task">Background App Task (Level 3)</option>
           </select>
         </label>
         {action === 'termux.open_url' && <label>URL (http/https only) <input type="url" required value={url} onChange={e => setUrl(e.target.value)} placeholder="https://example.com"/></label>}
@@ -168,6 +172,8 @@ export default function DeviceBridgePanel({ api }) {
       {jobs.length > 0 && <ul className="run-ledger">{jobs.slice(0, 10).map(j => (
         <li key={j.id}>
           <b>{j.action}</b> · <span>{j.state}</span>{j.deviceId ? ` · ${j.deviceId}` : ''}{j.result?.summary ? ` · ${j.result.summary}` : ''}
+          {j.action === 'android.bg_task' && ['completed', 'failed'].includes(j.state) && getBackgroundTaskLog(j) &&
+            <details><summary>Background task log</summary><pre>{getBackgroundTaskLog(j)}</pre></details>}
           {j.action === 'termux.mika_task' && ['completed', 'failed'].includes(j.state) && getMikaTaskId(j) &&
             <> <button type="button" disabled={busy} onClick={() => exportMikaLog(getMikaTaskId(j))}>View redacted Mika log</button></>}
           {j.action === 'termux.mika_export' && j.result?.output && <details>

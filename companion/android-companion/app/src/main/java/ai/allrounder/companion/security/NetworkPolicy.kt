@@ -5,6 +5,11 @@ import java.net.URI
 object NetworkPolicy {
     private fun parse(value: String): URI? = try { URI(value.trim()) } catch (_: Exception) { null }
 
+    fun isSafeHttpUrl(value: String): Boolean {
+        val uri = parse(value) ?: return false
+        return uri.scheme in setOf("https", "http") && uri.userInfo == null && !uri.host.isNullOrBlank()
+    }
+
     fun cleanServerUrl(value: String): String? {
         val uri = parse(value) ?: return null
         if (uri.scheme !in setOf("https", "http") || uri.host.isNullOrBlank() ||

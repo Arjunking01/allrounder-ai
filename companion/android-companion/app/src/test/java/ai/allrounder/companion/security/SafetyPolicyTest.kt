@@ -25,4 +25,12 @@ class SafetyPolicyTest {
         assertTrue(SafetyPolicy.isBlockedInteraction("Confirm purchase"))
         assertTrue(SafetyPolicy.isBlockedInteraction("Allow this permission"))
     }
+
+    @Test fun allowsOnlyWellFormedExternalHttpUrls() {
+        assertTrue(NetworkPolicy.isSafeHttpUrl("https://grok.com/"))
+        assertTrue(NetworkPolicy.isSafeHttpUrl("https://wa.me/918801847453"))
+        assertFalse(NetworkPolicy.isSafeHttpUrl("javascript:alert(1)"))
+        assertFalse(NetworkPolicy.isSafeHttpUrl("file:///etc/passwd"))
+        assertFalse(NetworkPolicy.isSafeHttpUrl("https://user@example.com/"))
+    }
 }

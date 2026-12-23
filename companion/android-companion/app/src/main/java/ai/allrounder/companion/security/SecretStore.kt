@@ -24,14 +24,23 @@ class SecretStore(context: Context) {
     fun localModelUrl(): String =
         prefs.getString(KEY_LOCAL_MODEL_URL, DEFAULT_LOCAL_MODEL_URL) ?: DEFAULT_LOCAL_MODEL_URL
     fun localModelKey(): String = prefs.getString(KEY_LOCAL_MODEL_KEY, "").orEmpty()
+    fun localModelId(): String = prefs.getString(KEY_LOCAL_MODEL_ID, "").orEmpty()
 
-    fun save(allrounderUrl: String, bridgeToken: String, deviceId: String, localModelUrl: String, localModelKey: String) {
+    fun save(
+        allrounderUrl: String,
+        bridgeToken: String,
+        deviceId: String,
+        localModelUrl: String,
+        localModelKey: String,
+        localModelId: String
+    ) {
         prefs.edit()
             .putString(KEY_ALLROUNDER_URL, allrounderUrl)
             .putString(KEY_BRIDGE_TOKEN, bridgeToken)
             .putString(KEY_DEVICE_ID, deviceId)
             .putString(KEY_LOCAL_MODEL_URL, localModelUrl)
             .putString(KEY_LOCAL_MODEL_KEY, localModelKey)
+            .putString(KEY_LOCAL_MODEL_ID, localModelId)
             .apply()
     }
 
@@ -43,5 +52,6 @@ class SecretStore(context: Context) {
         private const val KEY_DEVICE_ID = "device_id"
         private const val KEY_LOCAL_MODEL_URL = "freellmapi_local_url"
         private const val KEY_LOCAL_MODEL_KEY = "freellmapi_api_key"
+        private const val KEY_LOCAL_MODEL_ID = "freellmapi_model"
     }
 }

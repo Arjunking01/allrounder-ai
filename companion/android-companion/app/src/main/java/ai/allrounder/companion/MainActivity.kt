@@ -330,6 +330,7 @@ class MainActivity : AppCompatActivity() {
         val device = field("DEVICE_ID", store.deviceId())
         val modelUrl = field("FREELLMAPI_LOCAL_URL", store.localModelUrl())
         val modelKey = field("FREELLMAPI_API_KEY (optional)", store.localModelKey(), true)
+        val modelId = field("FREELLMAPI_MODEL (blank = auto-detect)", store.localModelId())
         AlertDialog.Builder(this)
             .setTitle("Private device settings")
             .setView(form)
@@ -343,7 +344,14 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, "URL, local endpoint, or device ID is invalid.", Toast.LENGTH_LONG).show()
                     return@setPositiveButton
                 }
-                store.save(cleanBase, token.text.toString(), cleanDevice, cleanModel, modelKey.text.toString())
+                store.save(
+                    cleanBase,
+                    token.text.toString(),
+                    cleanDevice,
+                    cleanModel,
+                    modelKey.text.toString(),
+                    modelId.text.toString().trim()
+                )
                 web.loadUrl(cleanBase)
                 Toast.makeText(this, "Saved only in encrypted app storage.", Toast.LENGTH_SHORT).show()
             }

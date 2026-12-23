@@ -316,6 +316,9 @@ test('4.2x: DeviceBridgePanel exposes live FreeLLMAPI config_diagnose check and 
   assert.match(dp, /Check Mika Status/);
   assert.match(dp, /Wait for final result/);
   assert.match(dp, /View redacted Mika log/);
+  assert.match(dp, /Background task log/);
+  assert.match(dp, /Background App Task \(Level 3\)/);
+  assert.match(dp, /Cross-AI Tablet Handoff/);
   const css = fs.readFileSync(path.resolve('src/style.css'), 'utf8');
   assert.match(css, /\.app\{color-scheme:dark\}\.app\.light\{color-scheme:light\}/);
   const sh = fs.readFileSync(path.resolve('companion/termux-bridge/start-all-services.sh'), 'utf8');

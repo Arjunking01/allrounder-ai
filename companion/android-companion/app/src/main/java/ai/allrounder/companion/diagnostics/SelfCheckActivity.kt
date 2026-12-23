@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import ai.allrounder.companion.a11y.AllrounderAccessibilityService
 import ai.allrounder.companion.security.NetworkPolicy
+import ai.allrounder.companion.security.SafetyPolicy
 import ai.allrounder.companion.security.SecretStore
 import ai.allrounder.companion.shell.VirtualDisplayManager
 import kotlinx.coroutines.CoroutineScope
@@ -121,7 +122,22 @@ class SelfCheckActivity : AppCompatActivity() {
             val request = Request.Builder().url("$base/models")
                 .apply { store.localModelKey().takeIf { it.isNotBlank() }?.let { header("Authorization", "Bearer $it") } }
                 .get().build()
-            client.newCall(request).execute().use { if (it.isSuccessful) "PASS" else "FAIL (HTTP ${it.code})" }
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@use "FAIL (HTTP ${response.code})"
+                val models = try {
+                    JSONObject(response.body?.string()?.take(100_000).orEmpty()).getJSONArray("data")
+                } catch (_: Exception) {
+                    return@use "FAIL (invalid model catalogue)"
+                }
+                val ids = (0 until models.length())
+                    .mapNotNull { models.optJSONObject(it)?.optString("id")?.takeIf(String::isNotBlank) }
+                if (ids.isEmpty()) "FAIL (no model IDs available)"
+                else {
+                    val first = ids.first().take(80)
+                    if (SafetyPolicy.isSensitiveText(first)) "PASS (${ids.size} models ready)"
+                    else "PASS (${ids.size} models ready; first: $first)"
+                }
+            }
         } catch (_: Exception) {
             "FAIL (configured local endpoint unreachable)"
         }

@@ -49,6 +49,7 @@ object BackgroundTaskRunner {
         val stepLog = ArrayList<String>(STEP_LIMIT)
         return try {
             withTimeout(RUN_LIMIT_MS) {
+                val modelId = resolveModelId(context)
                 val display = VirtualDisplayManager.create(context)
                 displayId = display.id
                 fallback = display.fallbackMode
@@ -62,7 +63,7 @@ object BackgroundTaskRunner {
                     if (SafetyPolicy.isBlockedInteraction(observation)) {
                         return@withTimeout result(false, "Sensitive, financial, or consent UI was detected.", steps, fallback)
                     }
-                    val action = requestAction(context, packageName, goal, observation)
+                    val action = requestAction(context, packageName, goal, observation, modelId)
                     val name = action.optString("action")
                     val succeeded = when (name) {
                         "tap" -> service.tap(displayId, packageName, action.optString("label"))
@@ -86,8 +87,8 @@ object BackgroundTaskRunner {
             result(false, "Task stopped at the 90-second limit.", steps, fallback, stepLog)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
-        } catch (_: Exception) {
-            result(false, "Task stopped safely after a local execution error.", steps, fallback, stepLog)
+        } catch (error: Exception) {
+            result(false, safeFailure(error), steps, fallback, stepLog)
         } finally {
             if (displayId >= 0) withContext(NonCancellable) { VirtualDisplayManager.release(displayId) }
         }
@@ -97,13 +98,17 @@ object BackgroundTaskRunner {
         context: Context,
         packageName: String,
         goal: String,
-        observation: String
+        observation: String,
+        modelId: String
     ): JSONObject = withContext(Dispatchers.IO) {
         val store = SecretStore(context)
         val base = store.localModelUrl().trimEnd('/')
         if (!NetworkPolicy.isLocalModelUrl(base)) throw IllegalArgumentException("Local model URL rejected")
+        val apiKey = store.localModelKey()
+        require(modelId.length <= 200 && modelId.matches(Regex("[A-Za-z0-9._:/-]+")) &&
+            !SafetyPolicy.isSensitiveText(modelId)) { "Local model ID is invalid" }
         val requestJson = JSONObject()
-            .put("model", "local")
+            .put("model", modelId)
             .put("temperature", 0)
             .put("max_tokens", 200)
             .put("messages", org.json.JSONArray()
@@ -121,15 +126,18 @@ object BackgroundTaskRunner {
         val builder = Request.Builder()
             .url("$base/chat/completions")
             .post(requestJson.toString().toRequestBody("application/json".toMediaType()))
-        store.localModelKey().takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
+        apiKey.takeIf { it.isNotBlank() }?.let { builder.header("Authorization", "Bearer $it") }
         http.newCall(builder.build()).execute().use { response ->
-            if (!response.isSuccessful) throw IllegalStateException("Local endpoint unavailable")
+            if (!response.isSuccessful) throw IllegalStateException("Local model returned HTTP ${response.code}")
             val body = response.body?.string()?.take(100_000) ?: throw IllegalStateException("Empty local response")
-            val content = JSONObject(body).getJSONArray("choices")
-                .getJSONObject(0).getJSONObject("message").getString("content").trim()
-                .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
+            val content = try {
+                JSONObject(body).getJSONArray("choices")
+                    .getJSONObject(0).getJSONObject("message").getString("content").trim()
+            } catch (_: Exception) {
+                throw IllegalStateException("Local model returned an invalid response shape")
+            }
             if (SafetyPolicy.isSensitiveText(content)) throw IllegalArgumentException("Sensitive model response rejected")
-            JSONObject(content).also { parsed ->
+            parseAction(content).also { parsed ->
                 if (parsed.optString("action") !in setOf("tap", "inputText", "scroll", "back", "shareText", "done")) {
                     throw IllegalArgumentException("Unsupported action")
                 }
@@ -137,6 +145,69 @@ object BackgroundTaskRunner {
                     throw IllegalArgumentException("Sensitive input rejected")
                 }
             }
+        }
+    }
+
+    private suspend fun resolveModelId(context: Context): String = withContext(Dispatchers.IO) {
+        val store = SecretStore(context)
+        val base = store.localModelUrl().trimEnd('/')
+        if (!NetworkPolicy.isLocalModelUrl(base)) throw IllegalArgumentException("Local model URL rejected")
+        val apiKey = store.localModelKey()
+        val configured = store.localModelId().trim()
+        val model = configured.ifBlank { discoverModelId(base, apiKey) }
+        require(model.length <= 200 && model.matches(Regex("[A-Za-z0-9._:/-]+")) &&
+            !SafetyPolicy.isSensitiveText(model)) { "Local model ID is invalid" }
+        model
+    }
+
+    private fun discoverModelId(base: String, apiKey: String): String {
+        val request = Request.Builder().url("$base/models")
+            .apply { apiKey.takeIf { it.isNotBlank() }?.let { header("Authorization", "Bearer $it") } }
+            .get().build()
+        return http.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw IllegalStateException("Local model catalogue returned HTTP ${response.code}")
+            val models = try {
+                JSONObject(response.body?.string()?.take(100_000).orEmpty()).getJSONArray("data")
+            } catch (_: Exception) {
+                throw IllegalStateException("Local model catalogue returned an invalid response")
+            }
+            val first = (0 until models.length())
+                .mapNotNull { models.optJSONObject(it)?.optString("id")?.trim()?.takeIf(String::isNotBlank) }
+                .firstOrNull {
+                    it.length <= 200 && it.matches(Regex("[A-Za-z0-9._:/-]+")) &&
+                        !SafetyPolicy.isSensitiveText(it)
+                }
+                ?: throw IllegalStateException("Local model catalogue has no model IDs")
+            first
+        }
+    }
+
+    private fun parseAction(content: String): JSONObject {
+        val trimmed = content.trim()
+        val fenced = Regex("""(?is)^```(?:json)?\s*(.*?)\s*```$""").matchEntire(trimmed)?.groupValues?.get(1)
+        val json = (fenced ?: trimmed).trim()
+        if (!json.startsWith("{") || !json.endsWith("}")) {
+            throw IllegalStateException("Local model returned a non-JSON action")
+        }
+        return try {
+            JSONObject(json)
+        } catch (_: Exception) {
+            throw IllegalStateException("Local model returned an invalid JSON action")
+        }
+    }
+
+    private fun safeFailure(error: Exception): String {
+        val message = error.message?.replace(Regex("""[\r\n\t]+"""), " ")?.trim().orEmpty()
+        if (message.isBlank()) return "Task stopped after a local execution error."
+        if (SafetyPolicy.isSensitiveText(message)) return "Task stopped: sensitive diagnostic details redacted."
+        val sanitized = message
+            .replace(Regex("""(?i)(authorization|bearer|token|api[_-]?key|password|secret)(\s*[:=]\s*|\s+)\S+"""), "$1$2[REDACTED]")
+            .replace(Regex("""https?://\S+"""), "[URL]")
+            .take(140)
+        return if (SafetyPolicy.isSensitiveText(sanitized)) {
+            "Task stopped: sensitive diagnostic details redacted."
+        } else {
+            sanitized
         }
     }
 

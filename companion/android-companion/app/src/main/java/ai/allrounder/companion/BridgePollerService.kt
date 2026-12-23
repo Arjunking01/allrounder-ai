@@ -10,6 +10,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
+import android.net.Uri
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import ai.allrounder.companion.agent.BackgroundTaskRunner
@@ -102,8 +103,8 @@ class BridgePollerService : Service() {
             execute(action, job.optJSONObject("args") ?: JSONObject())
         } catch (_: CancellationException) {
             throw CancellationException()
-        } catch (_: Exception) {
-            TaskReceipt(false, "Action refused or stopped by local safety policy.", 1, "")
+        } catch (error: Exception) {
+            TaskReceipt(false, safeFailure(error), 1, "")
         }
         api(JSONObject()
             .put("op", "complete")
@@ -120,8 +121,7 @@ class BridgePollerService : Service() {
         return when (action) {
             "termux.open_url" -> {
                 val url = args.optString("url").trim()
-                val parsed = try { java.net.URI(url) } catch (_: Exception) { null }
-                require(parsed != null && parsed.scheme in setOf("https", "http") && parsed.userInfo == null && !parsed.host.isNullOrBlank()) { "Invalid http(s) URL" }
+                require(NetworkPolicy.isSafeHttpUrl(url)) { "Invalid http(s) URL" }
                 if (NetworkPolicy.sameServerOrigin(url, store.allrounderUrl())) {
                     val intent = Intent(this, MainActivity::class.java)
                         .putExtra(MainActivity.EXTRA_CONFIGURED_URL, url)
@@ -129,10 +129,10 @@ class BridgePollerService : Service() {
                     startActivity(intent)
                     TaskReceipt(true, "Opened configured ALLROUNDER URL.", 0, "")
                 } else {
-                    val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     startActivity(intent)
-                    TaskReceipt(true, "Opened in tablet browser: $url", 0, "")
+                    TaskReceipt(true, "Opened externally: ${java.net.URI(url).host}", 0, "")
                 }
             }
             "termux.clipboard_set" -> {
@@ -212,6 +212,21 @@ class BridgePollerService : Service() {
 
     private fun updateNotification(message: String) {
         getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(message))
+    }
+
+    private fun safeFailure(error: Exception): String {
+        val message = error.message?.replace(Regex("""[\r\n\t]+"""), " ")?.trim().orEmpty()
+        if (message.isBlank()) return "Action failed without a safe diagnostic."
+        if (SafetyPolicy.isSensitiveText(message)) return "Action failed: sensitive details redacted."
+        val sanitized = message
+            .replace(Regex("""(?i)(authorization|bearer|token|api[_-]?key|password|secret)(\s*[:=]\s*|\s+)\S+"""), "$1$2[REDACTED]")
+            .replace(Regex("""https?://\S+"""), "[URL]")
+            .take(140)
+        return if (SafetyPolicy.isSensitiveText(sanitized)) {
+            "Action failed: sensitive details redacted."
+        } else {
+            "Action failed: $sanitized"
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
