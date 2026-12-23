@@ -163,6 +163,16 @@ class BridgePollerService : Service() {
                 withContext(Dispatchers.Main) { Toast.makeText(this@BridgePollerService, text, Toast.LENGTH_SHORT).show() }
                 TaskReceipt(true, "Toast shown.", 0, "")
             }
+            "termux.handoff_file_prompt" -> {
+                val prompt = args.optString("prompt").trim()
+                require(prompt.isNotBlank() && prompt.length <= 6000 && !SafetyPolicy.isSensitiveText(prompt)) {
+                    "Prompt is invalid or contains sensitive content"
+                }
+                startActivity(Intent(this, ai.allrounder.companion.files.DownloadsHandoffActivity::class.java)
+                    .putExtra(ai.allrounder.companion.files.DownloadsHandoffActivity.EXTRA_PROMPT, prompt)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                TaskReceipt(true, "Opened Downloads prompt handoff for your review.", 0, "")
+            }
             "android.bg_task" -> {
                 val packageName = args.optString("packageName")
                 val goal = args.optString("goal")
@@ -243,6 +253,6 @@ class BridgePollerService : Service() {
         private const val NOTIFICATION_ID = 7321
         private const val POLL_INTERVAL_MS = 5000L
         private const val ACTION_STOP = "ai.allrounder.companion.STOP_BRIDGE"
-        private val NATIVE_ACTIONS = listOf("termux.open_url", "termux.clipboard_set", "termux.notify", "termux.toast", "android.bg_task")
+        private val NATIVE_ACTIONS = listOf("termux.open_url", "termux.clipboard_set", "termux.notify", "termux.toast", "termux.handoff_file_prompt", "android.bg_task")
     }
 }

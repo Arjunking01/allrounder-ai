@@ -46,6 +46,18 @@ async function executeScoped(job) {
     await runFile('termux-clipboard-set', [args.text], { timeout: 10_000 });
     return { ok: true, summary: 'Clipboard updated', exitCode: 0, output: '' };
   }
+  if (action === 'termux.playwright_read') {
+    const script = new URL('./playwright-fetch.mjs', import.meta.url).pathname;
+    const { stdout } = await runFile(process.execPath, [script, args.url], { timeout: 20_000, maxBuffer: 128 * 1024 });
+    const result = JSON.parse(stdout);
+    if (!result.ok) throw new Error(result.error || 'Public website research failed.');
+    return {
+      ok: true,
+      summary: `Read public page with ${result.engine} (${result.status})`,
+      exitCode: 0,
+      output: JSON.stringify(result).slice(0, 20_000)
+    };
+  }
   if (action === 'termux.mika_task') {
     const task = await submitMikaTask(args.goal, {
       runFile, waitForResult: args.wait, timeoutSec: args.timeoutSec
@@ -97,7 +109,7 @@ for (;;) {
   try {
     const { claimed } = await api({ op: 'claim', deviceId: DEVICE_ID, actions: [
       'termux.open_url', 'termux.notify', 'termux.toast', 'termux.clipboard_set',
-      'termux.mika_task', 'termux.mika_doctor', 'termux.mika_export', 'termux.run_approved_test'
+      'termux.mika_task', 'termux.mika_doctor', 'termux.mika_export', 'termux.playwright_read', 'termux.run_approved_test'
     ] });
     if (claimed?.job) {
       const { job, nonce } = claimed;

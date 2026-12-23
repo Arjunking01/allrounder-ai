@@ -22,6 +22,7 @@ test('4.2v M1: makeRunInvoke avoids first economical model when peerIndex=1 so 2
   const invoke = makeRunInvoke({
     registry: new MemoryAdapter(),
     env,
+    discover: async () => ({ verified: true, models: ['strong-1', 'small-a', 'small-b'] }),
     inference: async args => {
       seen.push({ avoid: args.avoid, tier: args.tier });
       return { status: 200, body: { content: '{}', provider: 'FreeLLMAPI', providerId: 'freellmapi', model: args.avoid.length ? 'small-b' : 'small-a' } };

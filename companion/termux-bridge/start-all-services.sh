@@ -33,7 +33,39 @@ else
 fi
 
 echo "[2/3] Starting Cloudflare HTTP/2 tunnel for http://127.0.0.1:${FREELLMAPI_PORT} ..."
-cloudflared tunnel --url "http://127.0.0.1:${FREELLMAPI_PORT}" --protocol http2 &
+tunnel_log() {
+  local last_tunnel_url=""
+  while IFS= read -r line; do
+    printf '%s\n' "$line"
+    tunnel_url="$(printf '%s\n' "$line" | grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' | head -n 1 || true)"
+    if [ -n "$tunnel_url" ] && [ "$tunnel_url" != "$last_tunnel_url" ]; then
+      last_tunnel_url="$tunnel_url"
+      if command -v termux-clipboard-set >/dev/null 2>&1; then
+        termux-clipboard-set "$tunnel_url" >/dev/null 2>&1 || true
+      fi
+      if command -v termux-notification >/dev/null 2>&1; then
+        termux-notification --title "FreeLLMAPI tunnel URL" --content "$tunnel_url" >/dev/null 2>&1 || true
+      fi
+    fi
+  done
+}
+tunnel_loop() {
+  local tunnel_pid=""
+  stop_tunnel() {
+    if [ -n "$tunnel_pid" ]; then kill "$tunnel_pid" 2>/dev/null || true; fi
+    exit 0
+  }
+  trap stop_tunnel INT TERM
+  while true; do
+    cloudflared tunnel --url "http://127.0.0.1:${FREELLMAPI_PORT}" --protocol http2 > >(tunnel_log) 2>&1 &
+    tunnel_pid=$!
+    wait "$tunnel_pid" || true
+    tunnel_pid=""
+    echo "[tunnel] cloudflared stopped; restarting in 3 seconds ..."
+    sleep 3
+  done
+}
+tunnel_loop &
 PIDS+=($!)
 
 if [ "${ENABLE_HOURLY_LEADS:-false}" = "true" ]; then

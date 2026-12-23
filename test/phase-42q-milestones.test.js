@@ -158,6 +158,33 @@ test('M2: dual_small_worker escalates to strong synthesizer when two small worke
   assert.deepEqual(rolesCalled, ['planner:strong', 'worker_a:economical', 'worker_b:economical', 'synthesizer:strong']);
 });
 
+test('M2: dual_small_worker escalates to strong synthesizer when a worker fails deterministic checks', async () => {
+  const rolesCalled = [];
+  const orch = makeDualOrchestrator(async ({ role, tier }) => {
+    rolesCalled.push(`${role}:${tier}`);
+    if (role === 'planner') {
+      return {
+        provider: 'freellmapi', model: 'strong-planner',
+        content: JSON.stringify({
+          summary: 'Update app constant', architecture: 'Single file', deliverables: ['src/app.js'],
+          subtasks: [{ id: 't1', title: 'Bump v', objective: 'Update exported constant v to 4', tier: 'economical', scope: ['src/app.js'], contextPaths: ['src/app.js'], completionCriteria: ['exports v = 4'] }]
+        })
+      };
+    }
+    if (role === 'worker_a') return { provider: 'freellmapi', model: 'small-a', content: JSON.stringify({ files: [{ path: 'src/app.js', content: 'export const v = 4;\n' }] }) };
+    if (role === 'worker_b') return { provider: 'freellmapi', model: 'small-b', content: JSON.stringify({ files: [{ path: 'src/app.js', content: 'export const v = 3;\n' }] }) };
+    if (role === 'synthesizer') return { provider: 'freellmapi', model: 'strong-synth', content: JSON.stringify({ files: [{ path: 'src/app.js', content: 'export const v = 4;\n' }], notes: 'corrected failed candidate' }) };
+    throw new Error('unexpected role');
+  });
+
+  const run = await orch.create('owner1', 'm2-checks', { objective: 'Update v to 4 cleanly', scope: ['src/app.js'], mode: 'super_agent' });
+  await orch.plan('owner1', 'm2-checks', run.id);
+  const st = await orch.step('owner1', 'm2-checks', run.id);
+
+  assert.equal(st.run.subtasks[0].state, 'produced');
+  assert.deepEqual(rolesCalled, ['planner:strong', 'worker_a:economical', 'worker_b:economical', 'synthesizer:strong']);
+});
+
 test('M2: dual_small_worker handles provider outage honestly and run-client passes mode', async () => {
   const sent = [];
   const client = runApi({ act: payload => sent.push(payload) }, 'm1', 'ws1');

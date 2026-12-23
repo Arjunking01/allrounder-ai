@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 
+const PROBLEM_FIRST_TEMPLATE = 'Hi {{business_name}}, I noticed customers may struggle to find you online. I build mobile-friendly websites—here are two examples: https://tb-jewellery-official.vercel.app/ and https://srisvlnwallpapermanufacturer.vercel.app/. Would a quick preview help?';
+
 export default function LeadsPanel({ api }) {
   const [leads, setLeads] = useState([]);
   const [grants, setGrants] = useState([]);
@@ -11,7 +13,7 @@ export default function LeadsPanel({ api }) {
   // Level-2 Grant creation
   const [grantChannel, setGrantChannel] = useState('whatsapp');
   const [grantCategory, setGrantCategory] = useState('local businesses');
-  const [grantTemplate, setGrantTemplate] = useState('Hello {{business_name}}, we build fast mobile websites for local businesses.');
+  const [grantTemplate, setGrantTemplate] = useState(PROBLEM_FIRST_TEMPLATE);
   const [grantCap, setGrantCap] = useState(5);
   const [grantConfirm, setGrantConfirm] = useState(false);
   // Active grant & reply state
@@ -19,6 +21,10 @@ export default function LeadsPanel({ api }) {
   const [replyLeadId, setReplyLeadId] = useState('');
   const [replyText, setReplyText] = useState('');
   const [replyConfirm, setReplyConfirm] = useState(false);
+  const [replyContext, setReplyContext] = useState('');
+  const [replyAnalysis, setReplyAnalysis] = useState(null);
+  const [researchUrl, setResearchUrl] = useState('');
+  const [researchResult, setResearchResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
 
@@ -87,6 +93,31 @@ export default function LeadsPanel({ api }) {
     } catch (err) { setMsg(`Error: ${err.message}`); } finally { setBusy(false); }
   }
 
+  async function analyzeReply(e) {
+    e.preventDefault();
+    setBusy(true); setMsg(''); setReplyAnalysis(null);
+    try {
+      const d = await api.act({ action: 'leads_analyze_reply', text: replyContext });
+      setReplyAnalysis(d.analysis);
+    } catch (err) { setMsg(`Error: ${err.message}`); } finally { setBusy(false); }
+  }
+
+  async function researchSite(e) {
+    e.preventDefault();
+    setBusy(true); setMsg(''); setResearchResult(null);
+    try {
+      const d = await api.act({ action: 'web_research', url: researchUrl });
+      setResearchResult(d.research);
+    } catch (err) { setMsg(`Error: ${err.message}`); } finally { setBusy(false); }
+  }
+
+  async function copyDraft(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setMsg('Copied to clipboard. Review it before sharing; nothing was sent.');
+    } catch { setMsg('Clipboard access is unavailable; select and copy the draft manually.'); }
+  }
+
   return (
     <details className="storage-panel">
       <summary>Daily Leads &amp; Outreach ({leads.length} lead{leads.length === 1 ? '' : 's'} · {grants.length} active grant{grants.length === 1 ? '' : 's'})</summary>
@@ -106,7 +137,8 @@ export default function LeadsPanel({ api }) {
         <form className="ws-form" onSubmit={createGrant}>
           <label>Grant channel <select value={grantChannel} onChange={e => setGrantChannel(e.target.value)}><option value="whatsapp">WhatsApp</option><option value="instagram_dm">Instagram DM</option><option value="email">Email</option></select></label>
           <label>Recipient category <input required maxLength={60} value={grantCategory} onChange={e => setGrantCategory(e.target.value)}/></label>
-          <label>Approved template (placeholders: {'{{business_name}}'}, {'{{first_name}}'}, {'{{city}}'}; no links) <textarea rows={2} required maxLength={1200} value={grantTemplate} onChange={e => setGrantTemplate(e.target.value)}/></label>
+          <label>Approved template (placeholders: {'{{business_name}}'}, {'{{first_name}}'}, {'{{city}}'}; only the two verified portfolio links are allowed) <textarea rows={3} required maxLength={1200} value={grantTemplate} onChange={e => setGrantTemplate(e.target.value)}/></label>
+          <button type="button" disabled={busy} onClick={() => setGrantTemplate(PROBLEM_FIRST_TEMPLATE)}>Use problem-first preset</button>
           <label>Daily cap (1–20) <input type="number" min={1} max={20} value={grantCap} onChange={e => setGrantCap(e.target.value)}/></label>
           <label className="run-ack"><input type="checkbox" checked={grantConfirm} onChange={e => setGrantConfirm(e.target.checked)}/> I explicitly approve creating this Level-2 bounded outreach grant.</label>
           <button disabled={busy || !grantConfirm}>Create Level-2 grant</button>
@@ -119,7 +151,7 @@ export default function LeadsPanel({ api }) {
         <li key={l.id}>
           <b>{l.businessName}</b> ({l.channel}: {l.contact}{l.city ? ` · ${l.city}` : ''}) · <span>{l.status}</span>
           <div className="mission-actions">
-            {l.status === 'new' && <button type="button" disabled={busy} onClick={() => prepareHandoff(l)}>Prepare {l.channel} handoff</button>}
+            {l.status === 'new' && <button type="button" disabled={busy} onClick={() => prepareHandoff(l)}>{l.channel === 'whatsapp' ? 'Copy & Open WhatsApp' : `Prepare ${l.channel} handoff`}</button>}
             {l.status === 'handoff_queued' && <button type="button" disabled={busy} onClick={() => confirmSent(l.id)}>Confirm sent</button>}
             <button type="button" disabled={busy} onClick={() => { setReplyLeadId(l.id); setReplyConfirm(false); }}>Approve L3 reply</button>
           </div>
@@ -131,6 +163,33 @@ export default function LeadsPanel({ api }) {
         <label className="run-ack"><input type="checkbox" checked={replyConfirm} onChange={e => setReplyConfirm(e.target.checked)}/> I explicitly approve sending this client reply via tablet handoff (Level 3).</label>
         <div className="mission-actions"><button disabled={busy || !replyConfirm || !replyText.trim()}>Queue L3 reply handoff</button><button type="button" onClick={() => setReplyLeadId('')}>Cancel</button></div>
       </form>}
+
+      <details className="storage-panel">
+        <summary>Client replied — draft a follow-up &amp; demo</summary>
+        <p className="muted">Paste the outbound message and client reply together. Analysis is deterministic; it does not send a message or deploy a site.</p>
+        <form className="ws-form" onSubmit={analyzeReply}>
+          <label>Outbound message + client reply <textarea rows={5} required maxLength={6000} value={replyContext} onChange={e => setReplyContext(e.target.value)} placeholder={'Outbound: ...\nClient: ...\nShop: ...\nCity/area: ...\nPhone (optional): ...'}/></label>
+          <button disabled={busy || !replyContext.trim()}>Analyze &amp; draft</button>
+        </form>
+        {replyAnalysis && <>
+          <p><b>Extracted:</b> {replyAnalysis.extracted.shopName || 'Shop not identified'} · {replyAnalysis.extracted.cityOrArea || 'Area not identified'} · {replyAnalysis.extracted.category} · {replyAnalysis.extracted.phone || 'Phone not found'} · intent: {replyAnalysis.extracted.intent}</p>
+          <label>WhatsApp follow-up draft <textarea rows={3} readOnly value={replyAnalysis.followUpReply}/></label>
+          <button type="button" onClick={() => copyDraft(replyAnalysis.followUpReply)}>Copy follow-up</button>
+          <label>Copy-ready demo builder prompt <textarea rows={5} readOnly value={replyAnalysis.demoBuilderPrompt}/></label>
+          <button type="button" onClick={() => copyDraft(replyAnalysis.demoBuilderPrompt)}>Copy demo prompt</button>
+          <p className="muted">{replyAnalysis.note}</p>
+        </>}
+      </details>
+
+      <details className="storage-panel">
+        <summary>Read-only public website research</summary>
+        <p className="muted">Fetches public text only, with private-network blocking, a 10-second timeout, redirect revalidation, and a 16 KB text limit.</p>
+        <form className="ws-form" onSubmit={researchSite}>
+          <label>Public website URL <input type="url" required maxLength={2048} value={researchUrl} onChange={e => setResearchUrl(e.target.value)} placeholder="https://example.com"/></label>
+          <button disabled={busy || !researchUrl.trim()}>Research site</button>
+        </form>
+        {researchResult && <><p><b>Fetched:</b> {researchResult.url} · HTTP {researchResult.status}</p><pre className="run-ledger">{researchResult.text}</pre></>}
+      </details>
     </details>
   );
 }

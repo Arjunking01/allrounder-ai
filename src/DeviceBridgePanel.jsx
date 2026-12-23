@@ -23,6 +23,7 @@ export default function DeviceBridgePanel({ api }) {
   const [title, setTitle] = useState('ALLROUNDER AI');
   const [content, setContent] = useState('');
   const [clipText, setClipText] = useState('');
+  const [fileHandoffPrompt, setFileHandoffPrompt] = useState('');
   const [mikaGoal, setMikaGoal] = useState('');
   const [androidGoal, setAndroidGoal] = useState('');
   const [androidPackage, setAndroidPackage] = useState('');
@@ -47,6 +48,8 @@ export default function DeviceBridgePanel({ api }) {
     setBusy(true); setMsg('');
     try {
       const args = action === 'termux.open_url' ? { url }
+        : action === 'termux.playwright_read' ? { url }
+        : action === 'termux.handoff_file_prompt' ? { prompt: fileHandoffPrompt }
         : action === 'termux.notify' ? { title, content }
         : (action === 'termux.clipboard_set' || action === 'termux.toast') ? { text: clipText }
         : action === 'termux.mika_task' ? { goal: mikaGoal, wait: waitForMikaResult, timeoutSec: mikaTimeoutSec }
@@ -113,6 +116,8 @@ export default function DeviceBridgePanel({ api }) {
         <label>Device action
           <select value={action} onChange={e => { setAction(e.target.value); setConfirmL3(false); }}>
             <option value="termux.open_url">Open URL</option>
+            <option value="termux.playwright_read">Read public URL (local Playwright/fetch)</option>
+            <option value="termux.handoff_file_prompt">Send prompt + Downloads file to an AI app</option>
             <option value="termux.toast">Toast</option>
             <option value="termux.notify">Notification</option>
             <option value="termux.clipboard_set">Clipboard</option>
@@ -122,6 +127,11 @@ export default function DeviceBridgePanel({ api }) {
           </select>
         </label>
         {action === 'termux.open_url' && <label>URL (http/https only) <input type="url" required value={url} onChange={e => setUrl(e.target.value)} placeholder="https://example.com"/></label>}
+        {action === 'termux.playwright_read' && <label>Public URL (private hosts and credentials are blocked) <input type="url" required maxLength={2048} value={url} onChange={e => setUrl(e.target.value)} placeholder="https://example.com"/></label>}
+        {action === 'termux.handoff_file_prompt' && <>
+          <label>Prompt to prefill on the tablet (max 6000 characters) <textarea rows={3} required maxLength={6000} value={fileHandoffPrompt} onChange={e => setFileHandoffPrompt(e.target.value)} placeholder="Prepare this selected file for review…"/></label>
+          <p className="muted">Opens the native read-only Downloads picker. You choose the file and tap Send; this action does not share or send it by itself.</p>
+        </>}
         {action === 'termux.notify' && <><label>Title <input required maxLength={80} value={title} onChange={e => setTitle(e.target.value)}/></label><label>Message <input required maxLength={300} value={content} onChange={e => setContent(e.target.value)} placeholder="Mission update"/></label></>}
         {(action === 'termux.clipboard_set' || action === 'termux.toast') && <label>{action === 'termux.toast' ? 'Toast message (max 200 chars)' : 'Text (no secrets)'} <textarea rows={2} required maxLength={action === 'termux.toast' ? 200 : 2000} value={clipText} onChange={e => setClipText(e.target.value)}/></label>}
         {action === 'termux.mika_task' && <>
@@ -146,7 +156,7 @@ export default function DeviceBridgePanel({ api }) {
           <label className="run-ack"><input type="checkbox" checked={confirmL3} onChange={e => setConfirmL3(e.target.checked)}/> I explicitly approve this background app task (Level 3).</label>
         </>}
         <div className="mission-actions">
-          <button disabled={busy || (['termux.run_approved_test', 'termux.mika_task', 'android.bg_task'].includes(action) && !confirmL3) || (action === 'termux.mika_task' && !mikaGoal.trim()) || (action === 'android.bg_task' && (!androidGoal.trim() || !androidPackage.trim()))}>Queue device action</button>
+          <button disabled={busy || (['termux.run_approved_test', 'termux.mika_task', 'android.bg_task'].includes(action) && !confirmL3) || (action === 'termux.mika_task' && !mikaGoal.trim()) || (action === 'android.bg_task' && (!androidGoal.trim() || !androidPackage.trim())) || (action === 'termux.handoff_file_prompt' && !fileHandoffPrompt.trim())}>Queue device action</button>
           <button type="button" disabled={busy} onClick={load}>Refresh</button><button type="button" disabled={busy} onClick={runGatewayCheck}>Check FreeLLMAPI gateway</button>
           <button type="button" disabled={busy} onClick={checkMikaStatus}>Check Mika Status</button>
         </div>
@@ -178,6 +188,10 @@ export default function DeviceBridgePanel({ api }) {
             <> <button type="button" disabled={busy} onClick={() => exportMikaLog(getMikaTaskId(j))}>View redacted Mika log</button></>}
           {j.action === 'termux.mika_export' && j.result?.output && <details>
             <summary>View redacted Mika log</summary>
+            <pre>{j.result.output}</pre>
+          </details>}
+          {j.action === 'termux.playwright_read' && j.result?.output && <details>
+            <summary>View redacted public research</summary>
             <pre>{j.result.output}</pre>
           </details>}
           {['queued', 'claimed'].includes(j.state) && <> <button type="button" disabled={busy} onClick={() => cancelJob(j.id)}>Cancel</button></>}

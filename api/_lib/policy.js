@@ -47,12 +47,25 @@ export function enforce(args) { const d = authorize(args); if (!d.allowed) throw
 const PLACEHOLDER = /\{\{([a-z_]{1,30})\}\}/g;
 const FIELD_OK = /^[^\n\r<>]{1,80}$/u;
 const SAFE_FIELDS = new Set(['business_name', 'first_name', 'city']); // the only personalisation allowed inside a template
+const PORTFOLIO_HOSTS = new Set(['tb-jewellery-official.vercel.app', 'srisvlnwallpapermanufacturer.vercel.app']);
 export function validateTemplate(t) {
   const text = String(t ?? '');
   if (text.trim().length < 20 || text.length > 1200) throw e('invalid_template', 'Template must be 20–1200 characters.');
   if (hasSecretContent(text)) throw e('credential_like_content', 'Template contains credential-like content.', 422);
   const fields = [...text.matchAll(PLACEHOLDER)].map(m => m[1]); for (const f of fields) if (!SAFE_FIELDS.has(f)) throw e('invalid_template', `Placeholder {{${f}}} is not allowed (allowed: ${[...SAFE_FIELDS].join(', ')}).`);
-  if (/https?:\/\/|www\./i.test(text.replace(PLACEHOLDER, ''))) throw e('invalid_template', 'First-contact templates may not contain links.');
+  const withoutPlaceholders = text.replace(PLACEHOLDER, '');
+  const links = withoutPlaceholders.match(/\b[a-z][a-z\d+.-]*:(?:\/\/)?[^\s<>()]+|\bwww\.[^\s<>()]+|(?:^|\s)\/\/[^\s<>()]+/gi) || [];
+  for (const rawLink of links) {
+    const link = rawLink.trim();
+    if (link.startsWith('//')) throw e('invalid_template', 'Only the verified portfolio links are allowed in first-contact templates.');
+    let url;
+    try { url = new URL(link.toLowerCase().startsWith('www.') ? `https://${link}` : link); }
+    catch { throw e('invalid_template', 'First-contact template contains an invalid link.'); }
+    if (url.protocol !== 'https:' || !PORTFOLIO_HOSTS.has(url.hostname.toLowerCase()) ||
+        url.username || url.password || (url.port && url.port !== '443')) {
+      throw e('invalid_template', 'Only the verified portfolio links are allowed in first-contact templates.');
+    }
+  }
   return { text, fields: [...new Set(fields)] };
 }
 export function renderTemplate(template, vars = {}) {

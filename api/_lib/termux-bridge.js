@@ -4,6 +4,8 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { hasSecretContent } from './project-inventory.js';
 import { redactDeep } from '../../src/lib/agents/guardian.js';
+import { isBlockedResearchHostname, isPublicResearchAddress } from './web-research.js';
+import { isIP } from 'node:net';
 
 const err = (code, message, status = 400) => Object.assign(new Error(message), { code, status });
 const sha = s => createHash('sha256').update(String(s)).digest('hex');
@@ -25,6 +27,8 @@ export const TERMUX_ACTIONS = Object.freeze({
   'termux.mika_task': { level: 3, description: 'Submit a user-approved task to Mika on the tablet' },
   'termux.mika_doctor': { level: 1, description: 'Check Mika CLI connectivity without starting a task' },
   'termux.mika_export': { level: 1, description: 'Fetch a redacted Mika task log' },
+  'termux.playwright_read': { level: 1, description: 'Read public page text with local Playwright or bounded HTTP fetch' },
+  'termux.handoff_file_prompt': { level: 1, description: 'Open the native Downloads file handoff with a safe prompt' },
   'termux.run_approved_test': { level: 3, description: 'Run one fixed, pre-approved local diagnostic preset (no arbitrary shell)' }
 });
 
@@ -84,6 +88,24 @@ export function validateBridgeAction(action, args = {}) {
     const taskId = String(args.taskId || '');
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(taskId)) throw err('invalid_args', 'A valid Mika task ID is required.');
     return { spec, cleanArgs: { taskId } };
+  }
+  if (action === 'termux.playwright_read') {
+    const raw = String(args.url || '').trim();
+    let url;
+    try { url = new URL(raw); } catch { throw err('invalid_url', 'A valid public http(s) URL is required.'); }
+    const host = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || raw.length > 2048 ||
+        isBlockedResearchHostname(host) || (isIP(host) && !isPublicResearchAddress(host))) {
+      throw err('unsafe_url', 'Only credential-free public http(s) URLs are allowed.');
+    }
+    if (hasSecretContent(raw)) throw err('secret_refused', 'Secret-like content cannot be sent to web research.', 422);
+    return { spec, cleanArgs: { url: url.toString() } };
+  }
+  if (action === 'termux.handoff_file_prompt') {
+    const prompt = String(args.prompt || '').trim();
+    if (!prompt || prompt.length > 6000) throw err('invalid_args', 'File handoff prompt must be 1–6000 characters.');
+    if (hasSecretContent(prompt)) throw err('secret_refused', 'Secret-like content cannot be queued for file handoff.', 422);
+    return { spec, cleanArgs: { prompt } };
   }
   if (action === 'termux.run_approved_test') {
     const preset = String(args.preset || '').trim();

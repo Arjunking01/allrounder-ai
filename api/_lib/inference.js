@@ -27,7 +27,7 @@ export async function checkManualSelection(providerId, model) {
   return { ok: true, attempt: { provider, model, verified: status.verified, source: status.source } };
 }
 /** Returns { status, body } exactly as /api/chat responds. Manual mode never substitutes another model. */
-export async function runInference({ messages, mode, providerId, model, temperature, maxTokens, deadline = Date.now() + 55000, signal, registry = null, requires = [], prefers = [], avoid = [], tier = null, strongModels = [] }) {
+export async function runInference({ messages, mode, providerId, model, temperature, maxTokens, deadline = Date.now() + 55000, signal, registry = null, requires = [], prefers = [], avoid = [], tier = null, strongModels = [], modelPreferences = [] }) {
   if (signal?.aborted) return respond(499, { error: 'Cancelled before any request was sent.', code: 'cancelled' });
   const providers = getProviders();
   if (!providers.length) return respond(503, { error: 'No AI gateway is configured. Add an authorized gateway URL and credentials in server environment variables.' });
@@ -54,7 +54,7 @@ export async function runInference({ messages, mode, providerId, model, temperat
     });
     attempts = buildProviderAttempts(discovered, MAX_CANDIDATES);
     if (registry && attempts.length) {
-      try { const routed = routeAttempts(attempts, await listRegistry(registry), { requires, prefers, avoid, tier, strongModels }); if (routed.blocked) return respond(422, { error: routed.blocked.message, code: routed.blocked.code }); attempts = routed.attempts; routingDecision = routed.decision && { ...routed.decision, independent: routed.independent }; }
+      try { const routed = routeAttempts(attempts, await listRegistry(registry), { requires, prefers, avoid, tier, strongModels, modelPreferences }); if (routed.blocked) return respond(422, { error: routed.blocked.message, code: routed.blocked.code }); attempts = routed.attempts; routingDecision = routed.decision && { ...routed.decision, independent: routed.independent }; }
       catch (re) { if (re?.code === 'storage_quota_exhausted') return respond(503, { error: 'Storage quota is exhausted; no model call was started because its result could not be recorded.', code: 'storage_quota_exhausted', retryable: false }); /* registry unreadable (not quota): fall back to unordered attempts but never claim evidence */ if (requires.length) return respond(422, { error: 'Capability evidence is unavailable, so a capability-dependent task was not routed.', code: 'no_verified_model' }); }
     }
     if (!attempts.length) return respond(503, { error: 'No model IDs are available for automatic routing. Set FREELLMAPI_MODELS / OMNIROUTE_MODELS (or equivalent) in server environment variables, or check each gateway’s /models endpoint. A reachable gateway does not guarantee working inference.', code: 'no_candidates', providers: discovered.map(item => ({ providerId: item.provider.id, source: item.source })), retryable: true });

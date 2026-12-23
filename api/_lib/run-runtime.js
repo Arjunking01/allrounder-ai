@@ -6,13 +6,15 @@ import { NotificationStore } from './notifications.js';
 import { PolicyStore, authorize, enforce } from './policy.js';
 import { ChangeControl } from './change-control.js';
 import { runInference } from './inference.js';
-import { parseStrongModels } from './model-router.js';
-import { getProviders } from './gateway.js';
+import { domainPreferences, parseStrongModels } from './model-router.js';
+import { discoverProviderStatus, getProviders } from './gateway.js';
 import { WorkspaceEngine } from './workspace-engine.js';
 import { getArtifactStore } from './artifact-runtime.js';
 import { DeviceBridgeStore, AI_HANDOFF_URLS } from './termux-bridge.js';
 import { LeadPipelineStore } from './lead-pipeline.js';
 import { MemoryService } from '../../src/lib/knowledge.js';
+import { hasSecretContent } from './project-inventory.js';
+import { fetchResearchText } from './web-research.js';
 const USER = Object.freeze({ kind: 'user' });
 const e = (code, message, status = 400) => Object.assign(new Error(message), { code, status });
 const MAP = c => (c === 'no_verified_model' ? 'no_verified_model' : c);
@@ -26,16 +28,24 @@ export async function syncLink(ctx, sid, mid, run) {
   return { code: 'mission_link_failed', runId: run?.id || null, message: 'The run is saved, but its link to the mission could not be recorded (' + String(last?.code || last?.message || 'error').slice(0, 80) + '). Use run_reconcile to repair it. Mission completion is unaffected.' };
 }
 
-export function makeRunInvoke({ registry, env = process.env, inference = runInference, deadlineMs = 50_000 }) {
+export function makeRunInvoke({ registry, env = process.env, inference = runInference, discover = discoverProviderStatus, deadlineMs = 50_000 }) {
   const strongModels = parseStrongModels(env.ALLROUNDER_STRONG_MODELS);
-  return async ({ role, tier, peerIndex = 0, prefers = [], avoid = [], system, prompt, maxTokens }) => {
+  return async ({ role, tier, domain = 'general', peerIndex = 0, prefers = [], avoid = [], system, prompt, maxTokens }) => {
     let effAvoid = Array.isArray(avoid) ? [...avoid] : [];
+    const modelPreferences = domainPreferences(domain, tier);
     if (tier === 'economical' && peerIndex === 1) {
-      const econ = getProviders(env).flatMap(p => (p.models || []).map(m => `${p.id}\u0000${m}`)).filter(k => !strongModels.some(s => k.endsWith(`\u0000${s}`) || k.replace('\u0000', ':') === s));
-      if (econ.length >= 2 && !effAvoid.includes(econ[0])) effAvoid.push(econ[0]);
+      const providers = getProviders(env);
+      const freeProvider = providers.find(p => p.id === 'freellmapi');
+      const status = freeProvider ? await discover(freeProvider) : null;
+      const liveFreeModels = status?.verified ? status.models : [];
+      const preferred = modelPreferences.find(model => liveFreeModels.includes(model)) ||
+        liveFreeModels.find(model => !strongModels.includes(model) && !strongModels.includes(`freellmapi:${model}`));
+      const fallback = providers.flatMap(p => (p.models || []).map(m => `${p.id}\u0000${m}`)).find(key => !strongModels.some(s => key.endsWith(`\u0000${s}`) || key.replace('\u0000', ':') === s));
+      const peerKey = preferred ? `freellmapi\u0000${preferred}` : fallback;
+      if (peerKey && !effAvoid.includes(peerKey)) effAvoid.push(peerKey);
     }
     const t0 = Date.now();
-    const r = await inference({ messages: [{ role: 'system', content: system }, { role: 'user', content: prompt.slice(0, 60_000) }], mode: 'auto', temperature: 0.2, maxTokens, deadline: Date.now() + deadlineMs, registry, requires: [], prefers, avoid: effAvoid, tier, strongModels });
+    const r = await inference({ messages: [{ role: 'system', content: system }, { role: 'user', content: prompt.slice(0, 60_000) }], mode: 'auto', temperature: 0.2, maxTokens, deadline: Date.now() + deadlineMs, registry, requires: [], prefers, avoid: effAvoid, tier, strongModels, modelPreferences });
     if (r.status === 499) throw Object.assign(new Error('Cancelled.'), { code: 'cancelled' });
     if (r.status !== 200) throw Object.assign(new Error(String(r.body?.error || 'Provider error').slice(0, 300)), { code: r.body?.code === 'no_verified_model' ? MAP('no_verified_model') : r.body?.code === 'no_candidates' ? 'provider_unavailable' : r.status === 503 ? 'not_configured' : 'provider_exhausted' });
     return { content: r.body.content, provider: r.body.provider, providerId: r.body.providerId, model: r.body.model, usage: r.body.usage || null, latencyMs: Date.now() - t0, routingDecision: r.body.routingDecision || null };
@@ -58,13 +68,72 @@ export function buildRuntime({ sid, ms, adapter, env = process.env, invoke = nul
     files: async () => (await engine.changes(sid, mid, wsId)).files, readFile: p => engine.readFile(sid, mid, wsId, p),
     skills: q => skills.retrieve(sid, { ...q, budgetChars: 5000, maxSkills: 4 }),
     memory: q => new MemoryService(adapter).retrieve(/^[a-z0-9_-]{1,32}$/.test(wsId) ? wsId : 'allrounder', q, 5),
+    research: url => fetchResearchText(url),
     notify: ({ event, title, detail, ref, runId }) => notifications.emit(sid, { event, missionId: mid, runId, ref, title, detail })
   });
   return { store, engine, cc, notifications, skills, runs, policy, orchestratorFor };
 }
 
 export const RUN_ACTIONS = ['run_create', 'run_plan', 'run_step', 'run_status', 'run_list', 'run_reconcile', 'run_pause', 'run_resume', 'run_cancel', 'run_preview_edits', 'run_apply_edits', 'run_request_deploy'];
-export const SYSTEM_ACTIONS = ['notifications_list', 'notifications_ack', 'skills_list', 'skills_read', 'skills_search', 'skills_create', 'skills_propose', 'skills_approve', 'skills_promote', 'skills_rollback', 'grant_create', 'grant_list', 'grant_revoke', 'first_contact_decide', 'config_diagnose', 'bridge_enqueue', 'bridge_list', 'bridge_cancel', 'bridge_ai_handoff', 'leads_ingest', 'leads_list', 'leads_prepare_contact', 'leads_confirm_sent', 'leads_approve_reply'];
+export const SYSTEM_ACTIONS = ['notifications_list', 'notifications_ack', 'skills_list', 'skills_read', 'skills_search', 'skills_create', 'skills_propose', 'skills_approve', 'skills_promote', 'skills_rollback', 'grant_create', 'grant_list', 'grant_revoke', 'first_contact_decide', 'config_diagnose', 'bridge_enqueue', 'bridge_list', 'bridge_cancel', 'bridge_ai_handoff', 'leads_ingest', 'leads_list', 'leads_prepare_contact', 'leads_confirm_sent', 'leads_approve_reply', 'leads_analyze_reply', 'web_research'];
+
+const CATEGORY_HINTS = [
+  ['jewellery', /\b(?:jewel(?:lery|ry)|gold|silver|ornament)\b/i],
+  ['wallpaper', /\bwallpaper\b/i],
+  ['restaurant', /\b(?:restaurant|cafe|coffee|food|bakery)\b/i],
+  ['clinic', /\b(?:clinic|doctor|dental|dentist|medical)\b/i],
+  ['retail shop', /\b(?:shop|store|retail|boutique)\b/i],
+  ['service business', /\b(?:service|repair|salon|plumb|electrician)\b/i]
+];
+
+export function analyzeClientReply(input) {
+  const text = String(input ?? '').trim();
+  if (!text || text.length > 6000) throw e('invalid_reply_context', 'Paste 1–6000 characters of the outbound message and client reply.');
+  if (hasSecretContent(text)) throw e('secret_refused', 'Secret-like content cannot be analyzed.', 422);
+
+  const labeled = (label, max = 80) => {
+    const match = text.match(new RegExp(`(?:^|\\n)\\s*(?:${label})\\s*[:=-]\\s*([^\\n]{1,${max}})`, 'i'));
+    return match?.[1]?.trim().replace(/[.,;]+$/, '') || '';
+  };
+  const shop = labeled('shop|business|store|brand|name') ||
+    text.match(/\b(?:hello|hi|dear)\s+([A-Z][\w&'. -]{1,50}?)(?=[,!.\n])/i)?.[1]?.trim() || '';
+  const city = labeled('city|area|location|town', 60) ||
+    text.match(/\b(?:in|near|around|from)\s+([A-Z][\w' -]{1,40}?)(?=[,;.!?\n])/i)?.[1]?.trim() || '';
+  const cleanLabel = value => value.replace(/[^\p{L}\p{N} &.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const shopName = cleanLabel(shop);
+  const cityOrArea = cleanLabel(city).slice(0, 40);
+  const phone = text.match(/(?:\+?\d[\d\s().-]{6,}\d)/)?.[0]?.replace(/[^\d+]/g, '') || '';
+  const category = CATEGORY_HINTS.find(([, pattern]) => pattern.test(text))?.[0] || 'local business';
+  const intent = /\b(?:price|cost|budget|charges|quote)\b/i.test(text) ? 'pricing'
+    : /\b(?:call|phone|talk|meet|visit|appointment)\b/i.test(text) ? 'contact'
+      : /\b(?:send|share|show|demo|example|sample|preview)\b/i.test(text) ? 'demo'
+        : /\b(?:interested|yes|sure|okay|ok|sounds good)\b/i.test(text) ? 'positive'
+          : /\b(?:later|busy|not now)\b/i.test(text) ? 'follow_up_later' : 'needs_clarification';
+
+  const safeShop = shopName || 'your business';
+  const safeCity = cityOrArea;
+  const safeCategory = category;
+  const followUpReply = intent === 'pricing'
+    ? `Thanks for asking, ${safeShop}. Pricing depends on the pages and features you need. I can first prepare a simple mobile-friendly preview for your ${safeCategory}${safeCity ? ` in ${safeCity}` : ''}. What products or services should it highlight?`
+    : intent === 'follow_up_later'
+      ? `Thanks for letting me know, ${safeShop}. No rush—I can share a simple mobile-friendly preview whenever it suits you. Is there a better time to check back?`
+      : `Thanks for getting back to me, ${safeShop}. I can prepare a simple mobile-friendly preview for your ${safeCategory}${safeCity ? ` in ${safeCity}` : ''}. Which products or services would you like it to feature?`;
+  const demoBuilderPrompt = [
+    'Build a single-file, mobile-first website preview in index.html. Use only inline HTML, CSS, and minimal vanilla JavaScript; no external libraries, tracking, network calls, or paid services.',
+    `Business: ${safeShop}.`,
+    `Category: ${safeCategory}.`,
+    safeCity ? `City/area: ${safeCity}.` : 'City/area: ask the owner or use an editable placeholder.',
+    'Include a clear hero, locally relevant service/product sections, visible WhatsApp/contact CTA using an owner-supplied number, responsive accessible styling, and clearly editable sample copy.',
+    'Do not invent prices, reviews, guarantees, address, phone number, or business claims. Mark unknown details as placeholders and do not auto-submit forms.'
+  ].join(' ');
+  return {
+    extracted: { shopName, cityOrArea, category, phone, intent },
+    followUpReply,
+    demoBuilderPrompt,
+    sent: false,
+    note: 'Draft only. Review and explicitly approve any message handoff; nothing was sent or deployed.'
+  };
+}
 
 /** Dispatch. Returns { status, body }. Every action is authorised through policy.js first (deny by default). */
 export async function runtimeAction(ctx, b) {
@@ -87,6 +156,8 @@ export async function runtimeAction(ctx, b) {
   if (a === 'grant_revoke') return ok({ grant: await rt.policy.revoke(sid, USER, String(b.grantId || ''), { confirm: b.confirm === true }) });
   if (a === 'first_contact_decide') { const d = await rt.policy.decideFirstContact(sid, { grantId: b.grantId, channel: b.channel, recipientCategory: b.recipientCategory, recipientId: b.recipientId, vars: b.vars, message: b.message }); const p = authorize({ action: 'first_contact_send', actor: USER, grantDecision: { ...d, grantId: d.grantId } }); return ok({ decision: { ...d, policy: p }, sent: false, note: 'Authorisation decision only. No message was sent; no sending integration exists in this build.' }); }
   if (a === 'config_diagnose') { gate('config_diagnose'); return ok({ config: await diagnoseConfig(ctx.env || process.env, { live: b.live === true, discover: ctx.discover || null }) }); }
+  if (a === 'web_research') { gate('research'); return ok({ research: await fetchResearchText(b.url) }); }
+  if (a === 'leads_analyze_reply') { gate('research'); return ok({ analysis: analyzeClientReply(b.text) }); }
   if (a === 'bridge_list') { const br = new DeviceBridgeStore(ctx.adapter); return ok({ jobs: await br.list(sid) }); }
   if (a === 'bridge_enqueue') { const br = new DeviceBridgeStore(ctx.adapter); return ok({ job: await br.enqueue(sid, USER, { action: b.bridgeAction, args: b.args, confirm: b.confirm === true, ttlMs: b.ttlMs }) }, 201); }
   if (a === 'bridge_cancel') { const br = new DeviceBridgeStore(ctx.adapter); return ok({ job: await br.cancel(sid, String(b.jobId || '')) }); }

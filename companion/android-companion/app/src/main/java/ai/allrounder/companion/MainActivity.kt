@@ -25,6 +25,7 @@ import androidx.webkit.WebViewFeature
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebSettingsCompat
 import ai.allrounder.companion.diagnostics.SelfCheckActivity
+import ai.allrounder.companion.files.DownloadsHandoffActivity
 import ai.allrounder.companion.security.NetworkPolicy
 import ai.allrounder.companion.security.SafetyPolicy
 import ai.allrounder.companion.security.SecretStore
@@ -54,6 +55,9 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             setPadding(8, 8, 8, 8)
         }
+        toolbar.addView(button("FILES") {
+            startActivity(Intent(this, DownloadsHandoffActivity::class.java))
+        }, weightParams())
         toolbar.addView(button("Settings") { showSettings() }, weightParams())
         toolbar.addView(button("Bridge") { toggleBridge() }, weightParams())
         toolbar.addView(button("Self-check") {

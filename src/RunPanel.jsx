@@ -5,7 +5,7 @@ import ConfirmDialog from './ConfirmDialog.jsx';
 // Orchestration runs for an APPROVED plan. Every number and label comes from the persisted server run; nothing here is simulated. Nothing runs uploaded code.
 export default function RunPanel({ api, missionId, wsId, plan, onChanged }) {
   const r = React.useMemo(() => runApi(api, missionId, wsId), [api, missionId, wsId]);
-  const [runs, setRuns] = useState([]); const [sel, setSel] = useState(''); const [objective, setObjective] = useState(plan?.summary || ''); const [runMode, setRunMode] = useState('dual_small_worker'); const [busy, setBusy] = useState(''); const [msg, setMsg] = useState(null); const [preview, setPreview] = useState(null); const [ack, setAck] = useState(false); const [deployAck, setDeployAck] = useState(false); const [linkWarning, setLinkWarning] = useState(null); const [confirmCancel, setConfirmCancel] = useState(false); const stopRef = useRef(false);
+  const [runs, setRuns] = useState([]); const [sel, setSel] = useState(''); const [objective, setObjective] = useState(plan?.summary || ''); const [runMode, setRunMode] = useState('super_agent'); const [busy, setBusy] = useState(''); const [msg, setMsg] = useState(null); const [preview, setPreview] = useState(null); const [ack, setAck] = useState(false); const [deployAck, setDeployAck] = useState(false); const [linkWarning, setLinkWarning] = useState(null); const [confirmCancel, setConfirmCancel] = useState(false); const stopRef = useRef(false);
   const run = runs.find(x => x.id === sel) || null;
   const load = useCallback(async (keep) => { try { const d = await r.list(); setRuns(d.runs || []); if (!keep && d.runs?.length && !sel) setSel(d.runs[0].id); } catch (e) { setMsg({ kind: 'error', text: `${e.message}${e.code ? ` (${e.code})` : ''}` }); } }, [r, sel]);
   useEffect(() => { load(); }, [load]);
@@ -26,11 +26,18 @@ export default function RunPanel({ api, missionId, wsId, plan, onChanged }) {
       <p className="muted">Uses the approved plan “{plan.summary}” — runs can only propose files inside: {plan.scope.join(', ')}. Nothing is written to the working copy until you approve the preview.</p>
       <div aria-live="polite" aria-busy={!!busy}>{busy && <p role="status">{busy}…</p>}{linkWarning && <div role="alert" className="link-warning"><b>Mission link warning:</b> {linkWarning.message} <button disabled={!!busy} onClick={reconcile}>Repair link</button></div>}{msg && <p role={msg.kind === 'error' ? 'alert' : 'status'} className={`ws-msg ws-${msg.kind}`}>{msg.kind === 'error' ? 'Error: ' : ''}{msg.text}</p>}</div>
       <label>Objective for this run <textarea rows={2} maxLength={2000} value={objective} onChange={e => setObjective(e.target.value)}/></label>
-      <label>Execution mode <select value={runMode} onChange={e => setRunMode(e.target.value)}><option value="dual_small_worker">Dual small workers (1 strong planner + 2 small parallel)</option><option value="standard">Standard (1 worker per step)</option></select></label>
+      <label>Execution mode <select value={runMode} onChange={e => setRunMode(e.target.value)}><option value="super_agent">Super Agent (domain specialist + 2 economical workers)</option><option value="dual_small_worker">Dual small workers (1 strong planner + 2 small parallel)</option><option value="standard">Standard (1 worker per step)</option></select></label>
       <button disabled={!!busy || objective.trim().length < 10} onClick={create}>Create run</button>
       {runs.length > 0 && <label>Run <select value={sel} onChange={e => { setSel(e.target.value); setPreview(null); }}>{runs.map(x => <option key={x.id} value={x.id}>{x.title} · {STATE_TEXT[x.state] || x.state}</option>)}</select></label>}
       {run && <div className="run-body">
         <p><b>{STATE_TEXT[run.state] || run.state}</b>{run.waiting ? ` — ${run.waiting.reason.replaceAll('_', ' ')}; your progress is saved` : ''}</p>
+        <details open={run.mode === 'super_agent'}><summary>Super Agent receipt · domain: {run.domain || 'general'}</summary>
+          <p><b>Strong specialist model(s):</b> {run.modelPairing?.strong?.join(', ') || run.plan?.plannedBy?.model || 'Not used yet'}</p>
+          <p><b>Economical worker model(s):</b> {run.modelPairing?.economical?.join(', ') || 'Not used yet'}</p>
+          <p><b>Skills loaded:</b> {[...new Set(Object.values(run.skills || {}).flatMap(meta => (meta?.loaded || []).map(skill => skill.id)))].join(', ') || 'None yet'}</p>
+          <p><b>Project memory hits:</b> {(run.memoryHits || []).map(hit => hit.topic).join(', ') || 'None yet'}</p>
+          {run.research && <p><b>Bounded web research:</b> {run.research.status}{run.research.url ? ` · ${run.research.url} · ${run.research.chars} chars` : run.research.reason ? ` · ${run.research.reason}` : ''}</p>}
+        </details>
         {run.error && <div role="alert"><b>{run.error.code.replaceAll('_', ' ')}</b>: {run.error.message}</div>}
         <div className="mission-actions">{runButtons(run).map(b => <button key={b.key} disabled={!!busy} onClick={() => (b.key === 'auto' ? auto() : b.key === 'cancel' ? setConfirmCancel(true) : doStep(b.key))}>{b.label}</button>)}{busy === 'Running steps' && <button onClick={() => { stopRef.current = true; }}>Stop after this step</button>}<button disabled={!!busy} onClick={() => load(true)}>Refresh</button></div>
         {run.plan && <details open><summary>Plan · {run.subtasks.length} subtasks (planned by {run.plan.plannedBy?.provider} · {run.plan.plannedBy?.model})</summary><p>{run.plan.summary}</p>{run.plan.architecture && <p className="muted">{run.plan.architecture}</p>}
