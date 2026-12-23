@@ -44,6 +44,10 @@ class DownloadsHandoffActivity : AppCompatActivity() {
         if (uri != null) saveDownloadsFolder(uri)
     }
 
+    private val customFilePicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) selectCustomFile(uri)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val savedPrompt = intent.getStringExtra(EXTRA_PROMPT)?.take(MAX_PROMPT_CHARS).orEmpty()
@@ -73,6 +77,10 @@ class DownloadsHandoffActivity : AppCompatActivity() {
                 val old = getPreferences(MODE_PRIVATE).getString(KEY_TREE_URI, null)?.let(Uri::parse)
                 folderPicker.launch(old)
             }
+        }, buttonParams())
+        root.addView(Button(this).apply {
+            text = "Pick any custom file"
+            setOnClickListener { customFilePicker.launch(arrayOf("*/*")) }
         }, buttonParams())
 
         promptInput = EditText(this).apply {
@@ -205,6 +213,40 @@ class DownloadsHandoffActivity : AppCompatActivity() {
                 setTextColor(Color.WHITE)
                 setOnClickListener { selectedFile = file }
             })
+        }
+    }
+
+    private fun selectCustomFile(uri: Uri) {
+        var name = uri.lastPathSegment?.substringAfterLast('/')?.trim().orEmpty()
+        var size = 0L
+        runCatching {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE), null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    val n = c.getString(0)?.trim().orEmpty()
+                    if (n.isNotBlank()) name = n
+                    if (!c.isNull(1)) size = c.getLong(1)
+                }
+            }
+        }
+        if (name.isBlank() || !DownloadsHandoffPolicy.isSafeFilename(name)) {
+            Toast.makeText(this, "That file is blocked by local safety policy.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val entry = FileEntry(name = name, size = size, modified = System.currentTimeMillis(), uri = uri)
+        files = listOf(entry) + files.filterNot { it.uri == uri }.take(9)
+        selectedFile = entry
+        folderStatus.text = "Selected custom file: $name"
+        fileChoices.removeAllViews()
+        files.forEachIndexed { index, file ->
+            val sz = if (file.size > 0) android.text.format.Formatter.formatShortFileSize(this, file.size) else "Size unavailable"
+            val rb = RadioButton(this).apply {
+                id = index + 1
+                text = "${file.name} · $sz"
+                setTextColor(Color.WHITE)
+                setOnClickListener { selectedFile = file }
+            }
+            fileChoices.addView(rb)
+            if (index == 0) rb.isChecked = true
         }
     }
 
